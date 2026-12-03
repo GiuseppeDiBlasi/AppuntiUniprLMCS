@@ -381,7 +381,7 @@ Graficamente possiamo vederla cosi:
 Per un dominio $C$ possiamo avere molteplici possibili astrazioni, quindi dobbiamo chiederci quale sia la l'astrazione  $f^"#"$ più precisa tra tutte le possibili astrazioni per $f$?
 
 Supponiamo che $C$ ed $A$ formino una connessione di Galois tramite $alpha$ e $gamma$ e sia $f: C arrow C$ un'operazione concreta.
-La migliore aprrossimazione corretta (best correct approximation) $f^"bca" : A arrow A$ è definita come:
+La migliore approssimazione corretta (best correct approximation) $f^"bca" : A arrow A$ è definita come:
 
 $ f^"bca" = alpha compose f compose gamma $
 

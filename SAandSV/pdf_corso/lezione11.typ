@@ -16,20 +16,20 @@ Riprendiamo dagli argomenti della lezione 10 e proviamo a dimostrare per la cons
 
   Partiamo col dimostrare se $alpha$ e $gamma$ sono monotone:
 
-  + $alpha$ è monotona, $forall X, Y in cal(P)(ZZ), X subset.eq Y arrow.double alpha(X) subset.eq alpha(Y)$
-    - $X = emptyset$, per def. di $alpha$, $alpha(emptyset) = bot$, per def. di $sqle("CP")$  $alpha(X) = bot sqle("CP") alpha(Y)$, per qualunque Y.
+  + $alpha$ è monotona, $forall x, y in cal(P)(ZZ), x subset.eq y arrow.double alpha(x) subset.eq alpha(y)$
+    - $x = emptyset$, per def. di $alpha$, $alpha(emptyset) = bot$, per def. di $sqle("CP")$  $alpha(x) = bot sqle("CP") alpha(y)$, per qualunque y.
 
-    - $|X| = 1, X = {v}$, per def. di $alpha$, $alpha({v}) = v$
-      - $X = Y = {v}$, banale.
+    - $|x| = 1, x = {v}$, per def. di $alpha$, $alpha({v}) = v$
+      - $x = y = {v}$, banale.
 
-      - $X subset Y$, per def. di $sleq("CP") |Y| > |X| = 1$, per def. di $alpha$, $alpha(Y) = top$; quindi \ $alpha(X) = v sqle("CP") alpha(Y) = T$
+      - $x subset y$, per def. di $sleq("CP") |y| > |x| = 1$, per def. di $alpha$, $alpha(Y) = top$; quindi \ $alpha(x) = v sqle("CP") alpha(y) = top$
 
-    - $|X| > 1, X subset.eq Y arrow.double |Y| > 1$, per def. di $sqle("CP")$: $alpha(X) = top sqle("CP") alpha(Y) = top$
+    - $|x| > 1, x subset.eq y arrow.double |y| > 1$, per def. di $sqle("CP")$: $alpha(x) = top sqle("CP") alpha(y) = top$
 
   + $gamma$ è monotona, $forall x, y in "CP"$, se $x sqle("CP") y arrow.double gamma(x) sqle("CP") gamma(y)$
     - $x = bot$, per def. di $gamma(bot) = emptyset$, e per def. di $sqle("CP")$, $gamma(x) = emptyset subset.eq gamma(y)$, per qualunque $y in "CP"$.
 
-    - $y = top$, per def. di $gamma(T) = ZZ$, per def. di $sqle("CP")$, $gamma(x) subset ZZ = gamma(y)$, per qualunque $y in "CP"$.
+    - $y = top$, per def. di $gamma(top) = ZZ$, per def. di $sqle("CP")$, $gamma(x) subset ZZ = gamma(y)$, per qualunque $y in "CP"$.
 
     - $x = y = v$, per def. di $gamma$, $gamma(x) = gamma(y) = {v}$
 
