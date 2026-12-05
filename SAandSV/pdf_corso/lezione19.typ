@@ -231,7 +231,18 @@ Se prendessimo in considerazione il dominio degli intervalli per l'insieme delle
 
 Per l'insieme delle parti intere abbiamo una connessione di Galois perché gli intervalli hanno estremi interi e $ZZ$ è discreto, quindi per ogni sottoinsieme $S subset ZZ$ limitato c'è un intervallo minimo: $alpha(S) = [min(S), max(S)]$.
 
-Questo perché  nel secondo caso non abbiamo la best abstraction per la funzione $alpha$. Possiamo sempre trovare un'approssimazione migliore per un numero razionale. È lo stesso caso del reticolo coi DFA che abbiamo visto nelle lezioni precedenti.
+Questo perché  nel secondo caso non abbiamo la best abstraction per la funzione $alpha$. Possiamo sempre trovare un'approssimazione migliore per un numero irrazionale. È lo stesso caso del reticolo coi DFA che abbiamo visto nelle lezioni precedenti.
+
+#example(name: "Esempio con numero irrazionale")[
+  Ipotizziamo di voler approssimare l'insieme di valori definito da:
+
+  $ {x in QQ | x >= 0 and x^2 < 2} $
+
+  Per approssimare al meglio questo insieme possiamo usare l'intervallo $[0, 2]$, ma anche $[0, 1.5]$ è un'approssimazione valida, ed è anche più precisa di $[0, 2]$.
+  Abbiamo anche $[0, 1.45]$ che è ancora più preciso di $[0, 1.5]$, volendo potremmo andare avanti all'infinito a trovare approssimazioni sempre più precise.
+
+  Per questo motivo non abbiamo la best abstraction in questo caso, e di conseguenza non abbiamo una connessione di Galois.
+]
 
 === Semantica astratta del dominio degli intervalli
 
