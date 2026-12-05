@@ -61,7 +61,7 @@ Guardiamo un esempio:
 ]
 
 #note[
-  - La completezza è una proprietà del dominio.
+  - La completezza è una proprietà del dominio, non è la definizione dell'operatore astratto che permette la completezza, ma il dominio astratto su cui lavoriamo.
   - Il fatto che un'analisi sia completa, non garantisce che sia anche precisa.
 ]
 

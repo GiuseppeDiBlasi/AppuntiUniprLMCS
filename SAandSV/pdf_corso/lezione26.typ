@@ -6,6 +6,8 @@
 
 = Lezione 26 del 26 novembre 2026
 
+*IL SEGUENTE SEMINARIO NON È PARTE DELL'ESAME.*
+
 La lezione di oggi è il seminario su 'What could possibly go right?'
 È un eseminario su analisi di terminazione dei programmi.
 

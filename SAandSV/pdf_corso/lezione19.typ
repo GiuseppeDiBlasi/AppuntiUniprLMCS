@@ -485,6 +485,8 @@ Vediamo alcuni esempi con l'assume:
     Guardare ogni singolo valore dell'intervallo e confrontandolo con l'altro aiuta a visualizzare al meglio quello che sta succedendo.
   ]
 
+  In poche parole vogliamo tutti i valori, in entrambi gli intervalli, per cui la guardia risulta verificata.
+
 ]
 
 
