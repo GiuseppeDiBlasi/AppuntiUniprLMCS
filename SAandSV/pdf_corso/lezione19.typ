@@ -21,7 +21,7 @@ Partiamo definendo formalmente il dominio degli intervalli:
 
 #definition(name: "Dominio degli intervalli")[
   $
-    "intv" = {[a, b] | a in ZZ union {- infinity}, b in ZZ union {+ infinity}, a < b} union {bot_"intv"} \
+    "intv" = {[a, b] | a in ZZ union {- infinity}, b in ZZ union {+ infinity}, a <= b} union {bot_"intv"} \
     "Top": [-infinity, +infinity] \
     "Bottom": [bot_"intv"]
   $
@@ -53,6 +53,83 @@ Partiamo definendo formalmente il dominio degli intervalli:
 ]
 
 Guardiamo più nel dettaglio cosa vuol dire che il lub non è esatto mentre il glb sì.
+
+#figure(
+  diagram(
+    spacing: (6mm, 11mm),
+    node-inset: 4pt,
+
+    node((0, 0), $top = [-infinity, +infinity]$, name: <top>),
+
+    // intervalli illimitati
+    node((-3, 0.7), $[-infinity, 1]$, name: <l1>),
+    node((-3, 1.4), $[-infinity, 0]$, name: <l0>),
+    node((-3, 2.3), $[-infinity, -1]$, name: <lm>),
+    node((3, 0.7), $[-1, +infinity]$, name: <rm>),
+    node((3, 1.4), $[0, +infinity]$, name: <r0>),
+    node((3, 2.3), $[1, +infinity]$, name: <r1>),
+    node((0, 1), $dots.v$, name: <mid>),
+
+    // intervalli limitati
+    node((-1, 2), $[-2, 0]$, name: <a>),
+    node((0, 2), $[-1, 1]$, name: <b>),
+    node((1, 2), $[0, 2]$, name: <c>),
+
+    node((-1.5, 3), $[-2, -1]$, name: <d>),
+    node((-0.5, 3), $[-1, 0]$, name: <e>),
+    node((0.5, 3), $[0, 1]$, name: <f>),
+    node((1.5, 3), $[1, 2]$, name: <g>),
+
+    node((-2, 4), $[-2, -2]$, name: <s1>),
+    node((-1, 4), $[-1, -1]$, name: <s2>),
+    node((0, 4), $[0, 0]$, name: <s3>),
+    node((1, 4), $[1, 1]$, name: <s4>),
+    node((2, 4), $[2, 2]$, name: <s5>),
+
+    node((0, 5), $bot_"intv"$, name: <bot>),
+
+    // ordine tra intervalli limitati
+    edge(<a>, <d>),
+    edge(<a>, <e>),
+    edge(<b>, <e>),
+    edge(<b>, <f>),
+    edge(<c>, <f>),
+    edge(<c>, <g>),
+    edge(<d>, <s1>),
+    edge(<d>, <s2>),
+    edge(<e>, <s2>),
+    edge(<e>, <s3>),
+    edge(<f>, <s3>),
+    edge(<f>, <s4>),
+    edge(<g>, <s4>),
+    edge(<g>, <s5>),
+    edge(<s1>, <bot>),
+    edge(<s2>, <bot>),
+    edge(<s3>, <bot>),
+    edge(<s4>, <bot>),
+    edge(<s5>, <bot>),
+
+    // catene illimitate
+    edge(<l1>, <l0>),
+    edge(<l0>, <lm>),
+    edge(<rm>, <r0>),
+    edge(<r0>, <r1>),
+
+    // parti omesse (tratteggiate)
+    edge(<top>, <l1>, "dashed"),
+    edge(<top>, <rm>, "dashed"),
+    edge(<top>, <mid>, "dashed"),
+    edge(<mid>, <a>, "dashed"),
+    edge(<mid>, <b>, "dashed"),
+    edge(<mid>, <c>, "dashed"),
+    edge(<l0>, <a>, "dashed"),
+    edge(<r0>, <c>, "dashed"),
+    edge(<lm>, <s1>, "dashed"),
+    edge(<r1>, <s5>, "dashed"),
+  ),
+  caption: [Rappresentazione parziale del reticolo degli intervalli.],
+)
+
 #pagebreak()
 
 #example(name: "Lub e glb nel dominio degli intervalli")[
