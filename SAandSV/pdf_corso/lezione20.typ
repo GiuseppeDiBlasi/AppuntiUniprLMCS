@@ -268,7 +268,7 @@ Dato che l'operatore di widening può portarci in un post-fixpoint facendoci per
 Definiamo formalmente l'operatore di narrowing:
 
 #definition(name: "Operatore di narrowing")[
-  Un operatore binario $Delta : A times A arrow A$ è un operatore di narrowing in un dominio astratto $chevron.l A, subset.sq chevron.r$ se:
+  Un operatore binario $Delta : A times A arrow A$ è un operatore di narrowing in un dominio astratto $chevron.l A, subset.eq.sq chevron.r$ se:
 
   - $forall x,y in A: quad x inter.sq y subset.eq.sq x Delta y subset.eq.sq x$
   - Garantisce convergenza per una qualnque sequenza $(y^i)_(i in NN)$ in $A$, la sequenza $(x^i)_(i in NN)$ calcolata come $x^0 = y^0$, $x^(i + 1) = x^i Delta y^(i + 1)$, si stabilizza in un tempo finito, ovvero: $exists k >= 0. x^(k + 1) = x^k$
