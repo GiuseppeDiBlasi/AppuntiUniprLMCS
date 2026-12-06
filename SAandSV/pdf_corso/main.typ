@@ -46,5 +46,7 @@
 #include "lezione25.typ"
 #include "lezione26.typ"
 #include "lezione27.typ"
+#include "lezioni_finali.typ"
+
 
 #exam-appendix()

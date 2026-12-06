@@ -6,4 +6,4 @@
 
 = Lezione 27 del 27 novembre 2026
 
-Guardare il file 'lezione26.md'.
+Guardare il file 'lezione27.md'.
