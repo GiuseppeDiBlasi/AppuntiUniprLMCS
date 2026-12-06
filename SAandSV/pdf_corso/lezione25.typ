@@ -172,6 +172,51 @@ L'operatore di riduzione è definito come il fixpoint dell'iterazione decrescent
 - $(a_0, b_0) = (a, b)$
 - $(a_(n + 1), b_(n + 1)) = (rho_A ((a_n, b_n)), rho_B ((a_n, b_n)) ) arrow$ questo ci fa perdere precisione.
 
+==== Prodotto di Granger su intervalli e parità
+
+Definiamo il prodotto di Granger per intervalli e parità, $rho_"Intv"$ e $rho_"Par"$.
+
+Abbiamo:
+
+- $rho_"Intv" ([a, b], p)$, è l'intervallo ottenuto raffinando $[a, b]$ con l'informazione di parity.
+
+- $rho_"Intv" ([a, b], p) = "ref"([a' b'])$ dove:
+  - $a' = cases(a & quad "se parity"(a) = p, a + 1 & quad "altrimenti", gap: #1em)$
+
+  - $b' = cases(b & quad "se parity"(b) = p, b - 1 & quad "altrimenti", gap: #1em)$
+
+  - $"ref"([a, b]) = cases(bot_"Intv" & quad "se" a > b, [a, b] & quad "altrimenti")$
+
+Guardiamo alcuni esempi:
+
+- $rho_"Intv" ([2, 2], "Odd") = bot$
+
+- $rho_"Intv" ([2, 6], "Even") = [2, 6]$
+
+- $rho_"Intv" ([1, 7], "Even") = [2, 6]$
+
+- $rho_"Intv" ([2, 7], "Odd") = [3, 7]$
+
+Guardiamo ora la definizione di $rho_"Par"$:
+
+- $rho_"Par" ([a, b], p)$ è l'elemento 'Parità' ottenuto dal raffinamento di $[a, b]$.
+
+- $rho_"Par" ([a, b], p) = cases(
+    bot_"Par" & quad "se" [a, b] "è bottom" or (a = b and "parity"(a) != p),
+    "parity"(a) & quad "se" p = top and a = b,
+    p & quad "altrimenti", gap: #1em
+  )$
+
+Vediamo alcuni esempi:
+
+- $rho_"Par" ([2, 2], "Odd") = bot$
+
+- $rho_"Par" ([1, 1], top) = "Odd"$
+
+- $rho_"Par" ([2, 7], "Even") = "Even"$
+
+- $rho_"Par" ([1, 7], "Odd") = "Odd"$
+
 Ricapitolando velocemente, il prodotto di Granger è più efficiente del prodotto ridotto ma è meno preciso.
 Evitiamo anche di dover definire il prodotto ridotto per ogni dominio e dobbiamo preoccuparci di definire solo $rho_A$ e $rho_B$.
 
