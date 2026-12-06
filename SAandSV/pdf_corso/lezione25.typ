@@ -50,11 +50,11 @@ $ "Sign" times "Parity" => (+, "Pari") $
 
   $ "Intv" times "Parity" $
 
-  -$ ([2, 4], "Odd") subset.eq ([1, 5], top) arrow [2, 4] sqle("Intv") [1, 5] or "Odd" sqle("Par") T $
+  $ ([2, 4], "Odd") subset.eq ([1, 5], top) arrow [2, 4] sqle("Intv") [1, 5] or "Odd" sqle("Par") T $
 
-  -$ ([2, 4], "Odd") union.sq ([1, 3], "Even") = ([1, 4], top) $
+  $ ([2, 4], "Odd") union.sq ([1, 3], "Even") = ([1, 4], top) $
 
-  -$ ([1, 5], "Odd") inter.sq ([2, 6], top) = ([2, 5], "Odd") $
+  $ ([1, 5], "Odd") inter.sq ([2, 6], top) = ([2, 5], "Odd") $
 
   Nel caso di operazioni astratte tra due elementi del dominio astratto, l'operatore viene applicato point wise, cioè ad ogni elemento proprio come lub, glb e ordinamento.
 
@@ -96,7 +96,7 @@ Per risolvere il problema dobbiamo introdurre l'operatore di riduzione $rho: A a
 
 - $rho(a) subset.sq_A a$ : il risultato della sua applicazione è un elemento astratto più preciso di quello di partenza.
 
-- $gamma(rho(a)) = gamma(a)$: l'elemento astratto e la sua astrazione rappresentano la stessa proprietà.
+- $gamma(rho(a)) = gamma(a)$: l'elemento astratto e la sua riduzione rappresentano la stessa proprietà, o elemento concreto.
 
 Guardiamo un esempio dell'uso dell'operatore di riduzione:
 
@@ -130,7 +130,7 @@ Il prodotto ridotto corrisponde alla complessità del prodotto cartesiano più l
 
 L'altezza del reticolo ha un upper bound definito da: $|A| dot |B|$.
 
-Un altro problema è dovuto all'implementazione: dovremmo specificare un prodotto ridotto per ogni dominio che vogliamo raffinare. A differenza del prodotto cartesiano che era un procedimento autoamtico il prodotto ridotto richiede di dover definire e implementare come le informazioni si muovono lungo i due domini.
+Un altro problema è dovuto all'implementazione: dovremmo specificare un prodotto ridotto per ogni dominio che vogliamo raffinare. A differenza del prodotto cartesiano che era un procedimento automatico il prodotto ridotto richiede di dover definire e implementare come le informazioni si muovono lungo i due domini.
 
 Per il prodotto ridotto vogliamo poter raffinare sia dal dominio A al dominio B e vicervesa.
 
@@ -161,11 +161,11 @@ Siccome il prodotto ridotto è complesso da implementare possiamo utilizzare il 
 
 Il prodotto di Granger definisce due operatori:
 
-- $rho_A$ da $A times B$ ad $A$, che raffina $A$, nel dettaglio:\ $rho_A ((a, b)) sqle(A) and gamma_(A times B) ( (rho((a, b))), b ) = gamma_(A times B ((a, b)))$
+- $rho_A$ da $A times B$ ad $A$, che raffina $A$, nel dettaglio:\ $rho_A ((a, b)) sqle(A) a and gamma_(A times B) ( (rho((a, b))), b ) = gamma_(A times B) ((a, b))$
 
 #v(1.5em)
 
-- $rho_B$ da $A times B$ a $B$, che raffina $B$, nel dettaglio:\ $rho_B ((a, b)) sqle(B) and gamma_(A times B) ((a, rho_B (a, b)))) = gamma_(A times B) ((a, b))$
+- $rho_B$ da $A times B$ a $B$, che raffina $B$, nel dettaglio:\ $rho_B ((a, b)) sqle(B) b and gamma_(A times B) ((a, rho_B (a, b)))) = gamma_(A times B) ((a, b))$
 
 L'operatore di riduzione è definito come il fixpoint dell'iterazione decrescente nel seguente modo:
 

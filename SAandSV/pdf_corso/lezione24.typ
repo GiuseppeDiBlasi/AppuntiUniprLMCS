@@ -180,7 +180,7 @@ Il lub combina i due automi tramite $epsilon-"transizioni"$, così facendo otten
 
 $ "min" lr(( #box(automa, baseline: 50%) )) $
 
-== Operatore glb
+=== Operatore glb
 
 Il glb tra due automi $A_1$ e $A_2$ è definito come:
 
