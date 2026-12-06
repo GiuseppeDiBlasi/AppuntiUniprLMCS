@@ -135,11 +135,30 @@ Possiamo notare che questo è un dominio infinito, ma è anche un dominio ACC, d
   ]
 ]
 
-Dal reticolo possiamo definire la relazione d'ordine tra due prefissi $P_1$ e $P_2$:
+Dal reticolo possiamo definire la *relazione d'ordine* tra due prefissi $P_1$ e $P_2$:
 
 $ P_1 sqle("PR") P_2 <=> P_1 = bot_"PR" or (|P_2| <= |P_1| and forall i in [0, |P_2| - 1]: P_2_i = P_1_i) $
 
 Possiamo anche leggerla come: il prefisso $P_1$ è più preciso del prefisso $P_2$, esempio: $"ab*" sqle("PR") "a*"$.
+
+L'*operazione di lub* la definiamo come segue:
+
+$
+  P_1 sqlub("PR") P_2 = cases(
+    P_2 & quad "se" P_1 = bot,
+    "longet common prefix"(P_1, P_2) & quad "altrimenti"
+  )
+$
+
+L'*operatore di glb* è il duale del lub:
+
+$
+  P_1 sqglb("PR") P_2 = cases(
+    bot & quad "se" P_1 or P_2 = bot,
+    P_1 & quad "se" P_1 sqle("PR") P_2,
+    P_2 & quad "se" P_2 sqle("PR") P_1, gap: #1em
+  )
+$
 
 Tra il reticolo concreto e quello astratto abbiamo una connessione di Galois:
 
