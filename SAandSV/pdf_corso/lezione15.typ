@@ -212,7 +212,7 @@ Abbiamo due teoremi che possono tornarci utili:
 
 #theorem(name: "Approssimazione del fixpoint di Kleene")[
   Se $f: C arrow C$ è continua in un complete lattice: $chevron.l C, sqle(c), sqlub(C), sqglb(C), bot_C, top_C chevron.r$ e
-  $f^"#": A arrow A$ è un'astrazione sound di $f$ in un dominio astratto $chevron.l A, sqle(A), sqlub(A), sqglb(A), bot_A, top_A chevron.r$, e
+  $f^"#": A arrow A$ è un'astrazione sound di $f$ in un dominio astratto $chevron.l A, sqle(A), sqlub(A), sqglb(A), bot_A, top_A chevron.r$,
   la sequenza ${f^"#"_i (bot_A) | i in NN}$ ha un limite $x in A$, allora è un'approssimazione sound del $"lfp"(f)$, quindi $"lfp"(f) sqle(C) gamma(x)$
 
   - In particolare a ogni step $i$ di $f^"#"_i (bot_a)$ è un approssimazione sound di $f_i (bot_C)$
