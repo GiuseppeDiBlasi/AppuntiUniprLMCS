@@ -54,7 +54,7 @@ Guardiamo ora un esempio con lo split sui poliedri.
 #example(name: "Split su poliedro con vincoli interi")[
   #figure(image("img/lezione13/poliedro_intero.svg", width: 70%), caption: [Split su un poliedro intero.])
 
-  In questo esempio abbiamo uno split su un poliedro $P$ con vincoli *interi*, quindi le soluzioni ammesse sono i punti con i pallini neri. Quando splittiamo il poliedro non possiamo accettare valori che non siano interi, quindi dopo lo split, la figura più a destra, dobbiamo "ridisegnare" il poliedro seguento i punti interi lungo e all'interno del poliedro $P$.
+  In questo esempio abbiamo uno split su un poliedro $P$ con vincoli *interi*, quindi le soluzioni ammesse sono i punti con i pallini neri. Quando splittiamo il poliedro non possiamo accettare valori che non siano interi, quindi dopo lo split, la figura più a destra, dobbiamo "ridisegnare" il poliedro seguendo i punti interi lungo e all'interno del poliedro $P$.
 
 ]
 
@@ -65,7 +65,7 @@ Guardiamo ora un esempio con lo split sui poliedri.
   Questo esempio è simile al raffinare gli intervalli, per esempio:
 
   Se avessi una variabile $x = 5$, che può assumere valori tra l'intervallo $[0:10]$, io devo dire che $x = [5:5]$, e non posso unire le altre due informazioni $[0:4];[6:10]$ perché sono due set di intervalli diversi.
-  Questo è sempre sound ma non esattamente preciso come vorremmo. Questa imprecisione è dovuta anche al dominio in ci stiamo lavorando.
+  Questo è sempre sound ma non esattamente preciso come vorremmo. Questa imprecisione è dovuta anche al dominio in cui stiamo lavorando.
 
 ]
 
@@ -85,7 +85,7 @@ Guardiamo ora un esempio con lo split sui poliedri.
 
 == Implementazione operatore split
 
-Durante il seminario si è parlato di come sia stato implementato l'operatore di split, partendo da librerie di analisi statica per C++ come *Crab* e *Clam*. Crab è la libreria di analisi statica, mentre Crab è il front-end per Crab. Un programma C++ viene compilato in rappresentazione intermedia LLVM.
+Durante il seminario si è parlato di come sia stato implementato l'operatore di split, partendo da librerie di analisi statica per C++ come *Crab* e *Clam*. Crab è la libreria di analisi statica, mentre Clam è l'analizzatore statico. Un programma C++ viene compilato in rappresentazione intermedia LLVM.
 
 Per implementare l'operatore di split in Crab si è dovuto modificare il dominio d'astrazione che Crab usa con modifiche anche all'engine per l'approssimazione del fixpoint.
 Questo ha permesso anche di semplificare i CFG utilizzati dall'IR.

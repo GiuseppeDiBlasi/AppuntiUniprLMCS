@@ -20,7 +20,7 @@ L'obiettivo di queste tecniche è quello di ottimizzare l'esecuzione astratta, s
 
 == Likely unconstrained variable
 
-Parliamo ora di likely unconstrained variable. Durante la fase di analisi possiamo dedurri quali valori può assumere una variabile in un determinato program point, per esempio se possiamo stabilire con esattezza un solo valore oppure un intervallo di valori possibili.
+Parliamo ora di likely unconstrained variable. Durante la fase di analisi possiamo dedurre quali valori può assumere una variabile in un determinato program point, per esempio se possiamo stabilire con esattezza un solo valore oppure un intervallo di valori possibili.
 
 Prendiamo in considerazione il seguente caso:
 
@@ -100,7 +100,7 @@ Guardiamo alcuni esempi di falsi positivi e falsi negativi per questo tipo di an
   Prendiamo in considerazione il seguente pseudocodice:
 
   $
-    y >= 0 quad "and" quad z =< 0 \
+    y >= 0 quad "and" quad z <= 0 \
     x arrow.l y + z
   $
 ]
