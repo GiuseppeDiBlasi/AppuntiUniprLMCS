@@ -180,6 +180,8 @@ Per la semantica della valutazione di un'espressione booleana facciamo qualche e
 
   In questo caso confrontando i due suffissi $*"a"$, $*"ba"$, potrebbero essere uguali, quindi dobbiamo restituire $m^"#"$ e poi proseguire con il resto dell'analisi nel ramo true 'TT'.
 
+  Dobbiamo eseguire entrambi i branch e poi fare il lub tra le due ramificazioni, questo perché non abbiamo la certezza di quale branch possa essere eseguito nel concreto.
+
 ]
 
 Utilizzando semplicemente il dominio dei suffissi così da solo non ha molto senso. Una cosa molto utile che possiamo fare se dobbiamo fare analisi di stringhe è quella di *combinare più domini tra loro* tramite prodotto cartesiano, per esempio: 'prefix' $times$ 'suffix' $times$ 'str_length'.
