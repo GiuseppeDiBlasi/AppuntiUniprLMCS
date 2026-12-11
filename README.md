@@ -21,4 +21,13 @@ I corsi del secondo anno sono:
 - ProgDic: Programmazione dichiarativa
 
 
+## Compilazione pdf degli appunti 
+
+Per compilare i pdf degli appunti scritti in **typst** occorre spostarsi nella directory interessata
+per esempio "/AppuntiUniprLMCS/nomecorso/pdf_corso/" e utilizzare il seguente comando:
+
+typst compile --root ../.. main.typ
+
+Questo perché il template utilizzato dentro al main si trova in una cartella che non è la root del documento.
+
 ---- IN CORSO -----
