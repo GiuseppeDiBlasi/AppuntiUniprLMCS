@@ -14,11 +14,12 @@ Di conseguenza ci serve un'approssimazione che ci permette rispondere con certez
 
 Ipotizziamo di avere una proprietà $Q$ tale che $lbs P rbs subset.eq Q$, generalmente questo è indecidibile.
 
+- $Q$: Insieme dei programmi che rispetta una determinata proprietà: per esempio insieme dei programmi che non hanno buffer overflow.
+
 Di conseguenza ci serve un'approssimazione $lbs P rbs^"#" "di" lbs P rbs$ in modo da ottenere:
 - *Soundness*: $lbs P rbs subset.eq lbs P rbs^"#"$.
 - *Decidability*: $lbs P rbs^"#" subset.eq Q$
 
-- $Q$: Insieme dei programmi che rispetta una determinata proprietà: per esempio insieme dei programmi che non hanno buffer overflow.
 
 La soundness per noi è cruciale dato che ci permette di sfruttare la decidibilità di un'approssimazione.
 I comportamenti originali del programma *DEVONO* essere contenuti nella nostra approssimazione $lbs P rbs^"#"$ per ottenere la soundness.
