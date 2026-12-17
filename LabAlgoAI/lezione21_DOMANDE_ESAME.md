@@ -14,7 +14,7 @@ No python
 
 Va bene script python oltre a notebook
 
-ridemnsione diemsninlaità, sapere le tecniche
+riduzione diemensionalità, sapere le tecniche
 
 Sbilanciamento del dataset, tecniche per bilanciarlo.
 
