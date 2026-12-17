@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="914" height="647" viewBox="0 0 914 647">
+  <title>Query con raggio t e cluster C_A1, C_A2, C_B1, C_B2</title>
+  <style>
+    .c-red { fill: none; stroke: #FF3300; stroke-width: 1.2; stroke-dasharray: 4.8 3.2; }
+    .c-green { fill: none; stroke: #00FF00; stroke-width: 1.2; }
+    .seg { fill: none; stroke: #222222; stroke-width: 1.15; }
+    .pt-lb { fill: #BBE0E3; stroke: #1A1A1A; stroke-width: 1.3; }
+    .pt-red { fill: #FF3300; stroke: #1A1A1A; stroke-width: 1.3; }
+    .pt-green { fill: #00FF00; stroke: #1A1A1A; stroke-width: 1.3; }
+    .lbl {
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-style: italic;
+      fill: #1A1A1A;
+    }
+    .sub1 { font-size: 16.5px; }
+    .sub2 { font-size: 12.5px; }
+  </style>
+
+  
+  <rect width="914" height="647" fill="#FFFFFF" />
+
+  
+  <g id="clusters">
+    <circle id="C_A1" class="c-red" cx="328.1" cy="256.3" r="123.2" />
+    <circle id="C_A2" class="c-red" cx="396.0" cy="501.0" r="35.5" />
+    
+    <path id="C_B1" class="c-red" d="M 735.2 59.8 A 144.3 144.3 0 1 1 548.3 61.2" />
+    
+    <circle id="C_B2" class="c-red" cx="651.0" cy="458.1" r="129.6" />
+  </g>
+
+  
+  <g id="query-region">
+    <ellipse class="c-green" cx="369.4" cy="327.5" rx="94.2" ry="91.5" />
+    <line class="seg" x1="369.7" y1="326.1" x2="294.4" y2="273.3" />
+  </g>
+
+  
+  <g id="points">
+    
+    <circle class="pt-lb" cx="294.2" cy="340.2" r="8.2" />
+    <circle class="pt-lb" cx="370.8" cy="162.0" r="8.2" />
+    <circle class="pt-lb" cx="591.5" cy="297.5" r="8.2" />
+    <circle class="pt-lb" cx="744.4" cy="230.0" r="8.2" />
+    <circle class="pt-lb" cx="761.2" cy="408.1" r="8.2" />
+
+    
+    <circle class="pt-red" cx="328.2" cy="255.5" r="8.4" />
+    <circle class="pt-red" cx="396.0" cy="501.5" r="8.4" />
+    <circle class="pt-red" cx="642.3" cy="170.6" r="8.4" />
+    <circle class="pt-red" cx="650.9" cy="459.2" r="8.4" />
+
+    
+    <circle class="pt-green" cx="369.7" cy="326.1" r="8.4" />
+  </g>
+
+  
+  <g id="labels">
+    <text class="lbl" x="159" y="225">C<tspan class="sub1" dy="5">A</tspan><tspan class="sub2" dy="4">1</tspan></text>
+    <text class="lbl" x="311" y="234">A<tspan class="sub1" dy="6">1</tspan></text>
+    <text class="lbl" x="284" y="383">A</text>
+    <text class="lbl" x="322" y="319">t</text>
+    <text class="lbl" x="393" y="305">q</text>
+    <text class="lbl" x="319" y="506">C<tspan class="sub1" dy="5">A</tspan><tspan class="sub2" dy="4">2</tspan></text>
+    <text class="lbl" x="400" y="573">A<tspan class="sub1" dy="6">2</tspan></text>
+    <text class="lbl" x="606" y="171">B<tspan class="sub1" dy="6">1</tspan></text>
+    <text class="lbl" x="573" y="272">B</text>
+    <text class="lbl" x="775" y="95">C<tspan class="sub1" dy="5">B</tspan><tspan class="sub2" dy="4">1</tspan></text>
+    <text class="lbl" x="612" y="476">B<tspan class="sub1" dy="6">2</tspan></text>
+    <text class="lbl" x="736" y="594">C<tspan class="sub1" dy="5">B</tspan><tspan class="sub2" dy="4">2</tspan></text>
+  </g>
+</svg>

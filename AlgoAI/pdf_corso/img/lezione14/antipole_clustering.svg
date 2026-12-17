@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="832" viewBox="0 0 1260 832">
+  <title>Clustering ipersferico ricorsivo e albero dei cluster</title>
+  <style>
+    .frame { fill: #FFFFFF; stroke: #D8D8D8; stroke-width: 1; }
+    .c-dark { fill: none; stroke: #333333; stroke-width: 1.1; }
+    .c-gray { fill: none; stroke: #A6A6A6; stroke-width: 1; }
+    .c-red { fill: none; stroke: #FF3300; stroke-width: 1.1; stroke-dasharray: 3.5 3; }
+    .seg { fill: none; stroke: #222222; stroke-width: 1.05; }
+    .pt-lb { fill: #BBE0E3; stroke: #222222; stroke-width: 0.9; }
+    .pt-teal { fill: #009999; stroke: #1A1A1A; stroke-width: 0.95; }
+    .pt-red { fill: #FF3300; stroke: #1A1A1A; stroke-width: 0.95; }
+    .lbl { font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 13.5px; font-style: italic; fill: #1A1A1A; }
+    .lbl-n { font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 12.5px; fill: #1A1A1A; }
+    .note { font-family: "Segoe Script", "Bradley Hand", "Liberation Serif", Georgia, serif; font-size: 24px; font-style: italic; font-weight: 600; fill: #111111; }
+    .box-b { fill: #BBE0E3; stroke: #333333; stroke-width: 1.1; }
+    .box-r { fill: #FF3300; stroke: #333333; stroke-width: 1.1; }
+    .tree-txt { font-family: "Times New Roman", "Liberation Serif", Georgia, serif; font-size: 13.5px; font-style: italic; fill: #111111; text-anchor: middle; }
+    .tree-line { fill: none; stroke: #000000; stroke-width: 2.8; stroke-linecap: square; }
+  </style>
+
+  
+  <rect width="1260" height="832" fill="#FFFFFF" />
+
+  
+  <g id="frames">
+    <rect class="frame" x="12" y="12" width="400" height="290" />
+    <rect class="frame" x="430" y="12" width="400" height="290" />
+    <rect class="frame" x="848" y="12" width="400" height="290" />
+    <rect class="frame" x="12" y="314" width="400" height="296" />
+    <rect class="frame" x="430" y="314" width="400" height="296" />
+    <rect class="frame" x="848" y="314" width="400" height="296" />
+  </g>
+
+  
+  <g id="panel-1" transform="translate(12,20)">
+    <circle class="c-dark" cx="126.3" cy="164.2" r="106.0" />
+    <circle class="c-dark" cx="269.5" cy="143.5" r="106.0" />
+    <line class="seg" x1="126.3" y1="164.2" x2="269.5" y2="143.5" />
+
+    <circle class="pt-lb" cx="142.6" cy="123.2" r="4.2" />
+    <circle class="pt-lb" cx="163.0" cy="78.0" r="4.2" />
+    <circle class="pt-lb" cx="175.2" cy="242.1" r="4.2" />
+    <circle class="pt-lb" cx="294.1" cy="82.1" r="4.2" />
+    <circle class="pt-lb" cx="298.2" cy="221.7" r="4.2" />
+    <circle class="pt-lb" cx="343.1" cy="110.9" r="4.2" />
+    <circle class="pt-lb" cx="351.4" cy="196.9" r="4.2" />
+    <circle class="pt-teal" cx="126.3" cy="164.2" r="4.8" />
+    <circle class="pt-teal" cx="269.5" cy="143.5" r="4.8" />
+
+    <text class="lbl" x="15" y="96">S<tspan dy="3" font-size="9">A</tspan></text>
+    <text class="lbl" x="369" y="88">S<tspan dy="3" font-size="9">B</tspan></text>
+    <text class="lbl" x="126.3" y="182" text-anchor="middle">A</text>
+    <text class="lbl" x="269.5" y="161" text-anchor="middle">B</text>
+    <text class="lbl-n" x="198" y="172" text-anchor="middle">&gt;σ</text>
+  </g>
+
+  
+  <g id="panel-2" transform="translate(430,20)">
+    <circle class="c-gray" cx="126.3" cy="164.2" r="106.0" />
+    <circle class="c-gray" cx="269.5" cy="143.5" r="106.0" />
+    <line class="seg" x1="142.6" y1="123.2" x2="175.2" y2="242.1" />
+
+    <circle class="pt-lb" cx="163.0" cy="78.0" r="4.2" />
+    <circle class="pt-lb" cx="294.1" cy="82.1" r="4.2" />
+    <circle class="pt-lb" cx="298.2" cy="221.7" r="4.2" />
+    <circle class="pt-lb" cx="343.1" cy="110.9" r="4.2" />
+    <circle class="pt-lb" cx="351.4" cy="196.9" r="4.2" />
+    <circle class="pt-teal" cx="126.3" cy="164.2" r="4.8" />
+    <circle class="pt-teal" cx="142.6" cy="123.2" r="4.8" />
+    <circle class="pt-teal" cx="175.2" cy="242.1" r="4.8" />
+    <circle class="pt-teal" cx="269.5" cy="143.5" r="4.8" />
+
+    <text class="lbl" x="15" y="96">S<tspan dy="3" font-size="9">A</tspan></text>
+    <text class="lbl" x="369" y="88">S<tspan dy="3" font-size="9">B</tspan></text>
+    <text class="lbl" x="126.3" y="182" text-anchor="middle">A</text>
+    <text class="lbl" x="142.6" y="112" text-anchor="middle">A<tspan dy="3" font-size="9">1</tspan></text>
+    <text class="lbl" x="175.2" y="274" text-anchor="middle">A<tspan dy="3" font-size="9">2</tspan></text>
+    <text class="lbl" x="269.5" y="161" text-anchor="middle">B</text>
+    <text class="lbl-n" x="151" y="192" text-anchor="end">&gt;σ</text>
+  </g>
+
+  
+  <g id="panel-3" transform="translate(848,20)">
+    <circle class="c-gray" cx="126.3" cy="164.2" r="106.0" />
+    <circle class="c-gray" cx="269.5" cy="143.5" r="106.0" />
+    <circle class="c-dark" cx="142.6" cy="123.2" r="59.5" />
+    <circle class="c-dark" cx="175.2" cy="242.1" r="17.2" />
+    <line class="seg" x1="142.6" y1="123.2" x2="175.2" y2="242.1" />
+
+    <circle class="pt-lb" cx="163.0" cy="78.0" r="4.2" />
+    <circle class="pt-lb" cx="294.1" cy="82.1" r="4.2" />
+    <circle class="pt-lb" cx="298.2" cy="221.7" r="4.2" />
+    <circle class="pt-lb" cx="343.1" cy="110.9" r="4.2" />
+    <circle class="pt-lb" cx="351.4" cy="196.9" r="4.2" />
+    <circle class="pt-teal" cx="126.3" cy="164.2" r="4.8" />
+    <circle class="pt-teal" cx="142.6" cy="123.2" r="4.8" />
+    <circle class="pt-teal" cx="175.2" cy="242.1" r="4.8" />
+    <circle class="pt-teal" cx="269.5" cy="143.5" r="4.8" />
+
+    <text class="lbl" x="15" y="96">S<tspan dy="3" font-size="9">A</tspan></text>
+    <text class="lbl" x="369" y="88">S<tspan dy="3" font-size="9">B</tspan></text>
+    <text class="lbl" x="62" y="102">S<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">1</tspan></text>
+    <text class="lbl" x="134" y="246">S<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">2</tspan></text>
+    <text class="lbl" x="126.3" y="182" text-anchor="middle">A</text>
+    <text class="lbl" x="142.6" y="112" text-anchor="middle">A<tspan dy="3" font-size="9">1</tspan></text>
+    <text class="lbl" x="175.2" y="274" text-anchor="middle">A<tspan dy="3" font-size="9">2</tspan></text>
+    <text class="lbl" x="269.5" y="161" text-anchor="middle">B</text>
+    <text class="lbl-n" x="151" y="192" text-anchor="end">&gt;σ</text>
+  </g>
+
+  
+  <g id="panel-4" transform="translate(12,310)">
+    <circle class="c-gray" cx="126.3" cy="164.2" r="106.0" />
+    <circle class="c-gray" cx="269.5" cy="143.5" r="106.0" />
+    <circle class="c-red" cx="142.6" cy="123.2" r="59.5" />
+    <circle class="c-red" cx="175.2" cy="242.1" r="17.2" />
+
+    <circle class="pt-lb" cx="163.0" cy="78.0" r="4.2" />
+    <circle class="pt-lb" cx="294.1" cy="82.1" r="4.2" />
+    <circle class="pt-lb" cx="298.2" cy="221.7" r="4.2" />
+    <circle class="pt-lb" cx="343.1" cy="110.9" r="4.2" />
+    <circle class="pt-lb" cx="351.4" cy="196.9" r="4.2" />
+    <circle class="pt-teal" cx="126.3" cy="164.2" r="4.8" />
+    <circle class="pt-teal" cx="269.5" cy="143.5" r="4.8" />
+    <circle class="pt-red" cx="142.6" cy="123.2" r="4.8" />
+    <circle class="pt-red" cx="175.2" cy="242.1" r="4.8" />
+
+    <text class="lbl" x="15" y="96">S<tspan dy="3" font-size="9">A</tspan></text>
+    <text class="lbl" x="369" y="88">S<tspan dy="3" font-size="9">B</tspan></text>
+    <text class="lbl" x="62" y="102">C<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">1</tspan></text>
+    <text class="lbl" x="134" y="246">C<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">2</tspan></text>
+    <text class="lbl" x="126.3" y="182" text-anchor="middle">A</text>
+    <text class="lbl" x="142.6" y="112" text-anchor="middle">A<tspan dy="3" font-size="9">1</tspan></text>
+    <text class="lbl" x="175.2" y="274" text-anchor="middle">A<tspan dy="3" font-size="9">2</tspan></text>
+    <text class="lbl" x="269.5" y="161" text-anchor="middle">B</text>
+  </g>
+
+  
+  <text class="note" x="26" y="644">approx. dei cluster</text>
+
+  
+  <g id="panel-5" transform="translate(430,310)">
+    <circle class="c-gray" cx="126.3" cy="164.2" r="106.0" />
+    <circle class="c-gray" cx="269.5" cy="143.5" r="106.0" />
+    <circle class="c-red" cx="142.6" cy="123.2" r="59.5" />
+    <circle class="c-red" cx="175.2" cy="242.1" r="17.2" />
+    <circle class="c-red" cx="294.1" cy="82.1" r="69.6" />
+    <circle class="c-red" cx="298.2" cy="221.7" r="62.5" />
+
+    <circle class="pt-lb" cx="163.0" cy="78.0" r="4.2" />
+    <circle class="pt-lb" cx="343.1" cy="110.9" r="4.2" />
+    <circle class="pt-lb" cx="351.4" cy="196.9" r="4.2" />
+    <circle class="pt-teal" cx="126.3" cy="164.2" r="4.8" />
+    <circle class="pt-teal" cx="269.5" cy="143.5" r="4.8" />
+    <circle class="pt-red" cx="142.6" cy="123.2" r="4.8" />
+    <circle class="pt-red" cx="175.2" cy="242.1" r="4.8" />
+    <circle class="pt-red" cx="294.1" cy="82.1" r="4.8" />
+    <circle class="pt-red" cx="298.2" cy="221.7" r="4.8" />
+
+    <text class="lbl" x="15" y="96">S<tspan dy="3" font-size="9">A</tspan></text>
+    <text class="lbl" x="372" y="102">S<tspan dy="3" font-size="9">B</tspan></text>
+    <text class="lbl" x="62" y="102">C<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">1</tspan></text>
+    <text class="lbl" x="134" y="246">C<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">2</tspan></text>
+    <text class="lbl" x="355" y="34">C<tspan dy="3" font-size="9">B</tspan><tspan dy="2" font-size="7">1</tspan></text>
+    <text class="lbl" x="348" y="278">C<tspan dy="3" font-size="9">B</tspan><tspan dy="2" font-size="7">2</tspan></text>
+    <text class="lbl" x="126.3" y="182" text-anchor="middle">A</text>
+    <text class="lbl" x="142.6" y="112" text-anchor="middle">A<tspan dy="3" font-size="9">1</tspan></text>
+    <text class="lbl" x="175.2" y="274" text-anchor="middle">A<tspan dy="3" font-size="9">2</tspan></text>
+    <text class="lbl" x="260" y="135" text-anchor="end">B</text>
+    <text class="lbl" x="285" y="86" text-anchor="end">B<tspan dy="3" font-size="9">1</tspan></text>
+    <text class="lbl" x="289" y="226" text-anchor="end">B<tspan dy="3" font-size="9">2</tspan></text>
+  </g>
+
+  
+  <g id="panel-6" transform="translate(848,310)">
+    <circle class="c-red" cx="142.6" cy="123.2" r="59.5" />
+    <circle class="c-red" cx="175.2" cy="242.1" r="17.2" />
+    <circle class="c-red" cx="294.1" cy="82.1" r="69.6" />
+    <circle class="c-red" cx="298.2" cy="221.7" r="62.5" />
+
+    <circle class="pt-lb" cx="126.3" cy="164.2" r="4.2" />
+    <circle class="pt-lb" cx="163.0" cy="78.0" r="4.2" />
+    <circle class="pt-lb" cx="269.5" cy="143.5" r="4.2" />
+    <circle class="pt-lb" cx="343.1" cy="110.9" r="4.2" />
+    <circle class="pt-lb" cx="351.4" cy="196.9" r="4.2" />
+    <circle class="pt-red" cx="142.6" cy="123.2" r="4.8" />
+    <circle class="pt-red" cx="175.2" cy="242.1" r="4.8" />
+    <circle class="pt-red" cx="294.1" cy="82.1" r="4.8" />
+    <circle class="pt-red" cx="298.2" cy="221.7" r="4.8" />
+
+    <text class="lbl" x="62" y="102">C<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">1</tspan></text>
+    <text class="lbl" x="134" y="246">C<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">2</tspan></text>
+    <text class="lbl" x="355" y="34">C<tspan dy="3" font-size="9">B</tspan><tspan dy="2" font-size="7">1</tspan></text>
+    <text class="lbl" x="348" y="278">C<tspan dy="3" font-size="9">B</tspan><tspan dy="2" font-size="7">2</tspan></text>
+    <text class="lbl" x="142.6" y="112" text-anchor="middle">A<tspan dy="3" font-size="9">1</tspan></text>
+    <text class="lbl" x="175.2" y="274" text-anchor="middle">A<tspan dy="3" font-size="9">2</tspan></text>
+    <text class="lbl" x="285" y="86" text-anchor="end">B<tspan dy="3" font-size="9">1</tspan></text>
+    <text class="lbl" x="289" y="226" text-anchor="end">B<tspan dy="3" font-size="9">2</tspan></text>
+  </g>
+
+  
+  <g id="cluster-tree">
+    
+    <path class="tree-line" d="M630,686 V698 M490,698 H770 M490,698 V710 M770,698 V710" />
+    <path class="tree-line" d="M490,748 V760 M420,760 H560 M420,760 V772 M560,760 V772" />
+    <path class="tree-line" d="M770,748 V760 M700,760 H840 M700,760 V772 M840,760 V772" />
+
+    
+    <rect class="box-b" x="568" y="648" width="124" height="38" rx="6" ry="6" />
+    <text class="tree-txt" x="630" y="672">A, B, R<tspan dy="3" font-size="9">A</tspan><tspan dy="-3">, R</tspan><tspan dy="3" font-size="9">B</tspan></text>
+
+    
+    <rect class="box-b" x="412" y="710" width="156" height="38" rx="6" ry="6" />
+    <text class="tree-txt" x="490" y="734">A<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">, A</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">, R</tspan><tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">1</tspan><tspan dy="-5">, R</tspan><tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">2</tspan></text>
+
+    <rect class="box-b" x="692" y="710" width="156" height="38" rx="6" ry="6" />
+    <text class="tree-txt" x="770" y="734">B<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">, B</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">, R</tspan><tspan dy="3" font-size="9">B</tspan><tspan dy="2" font-size="7">1</tspan><tspan dy="-5">, R</tspan><tspan dy="3" font-size="9">B</tspan><tspan dy="2" font-size="7">2</tspan></text>
+
+    
+    <rect class="box-r" x="360" y="772" width="120" height="38" rx="6" ry="6" />
+    <text class="tree-txt" x="420" y="796">C<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">1</tspan><tspan dy="-5">, Rad</tspan></text>
+
+    <rect class="box-r" x="500" y="772" width="120" height="38" rx="6" ry="6" />
+    <text class="tree-txt" x="560" y="796">C<tspan dy="3" font-size="9">A</tspan><tspan dy="2" font-size="7">2</tspan><tspan dy="-5">, Rad</tspan></text>
+
+    <rect class="box-r" x="640" y="772" width="120" height="38" rx="6" ry="6" />
+    <text class="tree-txt" x="700" y="796">C<tspan dy="3" font-size="9">B</tspan><tspan dy="2" font-size="7">1</tspan><tspan dy="-5">, Rad</tspan></text>
+
+    <rect class="box-r" x="780" y="772" width="120" height="38" rx="6" ry="6" />
+    <text class="tree-txt" x="840" y="796">C<tspan dy="3" font-size="9">B</tspan><tspan dy="2" font-size="7">2</tspan><tspan dy="-5">, Rad</tspan></text>
+  </g>
+</svg>
