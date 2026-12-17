@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Arial, Helvetica, sans-serif">
+  
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E60000" />
+    </marker>
+  </defs>
+
+  
+  <rect width="640" height="360" fill="#FFFFFF" />
+
+  
+  <rect x="90" y="30" width="510" height="270" fill="#EAEAF2" />
+
+  
+  <g stroke="#FFFFFF" stroke-width="1.2">
+    <line x1="90" y1="275" x2="600" y2="275" /> 
+    <line x1="90" y1="225" x2="600" y2="225" /> 
+    <line x1="90" y1="175" x2="600" y2="175" /> 
+    <line x1="90" y1="125" x2="600" y2="125" /> 
+    <line x1="90" y1="75" x2="600" y2="75" />  
+  </g>
+
+  
+  <g stroke="#FFFFFF" stroke-width="1.2">
+    <line x1="159.5" y1="30" x2="159.5" y2="300" /> 
+    <line x1="252.3" y1="30" x2="252.3" y2="300" /> 
+    <line x1="345.0" y1="30" x2="345.0" y2="300" /> 
+    <line x1="437.7" y1="30" x2="437.7" y2="300" /> 
+    <line x1="530.5" y1="30" x2="530.5" y2="300" /> 
+  </g>
+
+  
+  <polyline fill="none" stroke="#4C72B0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="161.9,30 205.9,85 252.3,130 298.6,171 345.0,200 391.4,223 437.7,239 484.1,253 530.5,266 576.8,275" />
+
+  
+  <line x1="348" y1="65" x2="348" y2="305" stroke="#E60000" stroke-width="2.2" stroke-linecap="round" />
+
+  
+  <path d="M 358 118 Q 385 102 415 100" fill="none" stroke="#E60000" stroke-width="1.8" marker-end="url(#arrow-red)" />
+  <text x="424" y="105" font-size="16" font-weight="bold" fill="#E60000">Trovare questo</text>
+
+  
+  <g font-size="14" fill="#262626" text-anchor="end">
+    <text x="80" y="280">1000</text>
+    <text x="80" y="230">1500</text>
+    <text x="80" y="180">2000</text>
+    <text x="80" y="130">2500</text>
+    <text x="80" y="80">3000</text>
+  </g>
+
+  
+  <g font-size="14" fill="#262626" text-anchor="middle">
+    <text x="159.5" y="322">2</text>
+    <text x="252.3" y="322">4</text>
+    <text x="345.0" y="322">6</text>
+    <text x="437.7" y="322">8</text>
+    <text x="530.5" y="322">10</text>
+  </g>
+
+  
+  <text x="345" y="346" font-size="16" fill="#262626" text-anchor="middle">k</text>
+
+  
+  <text transform="translate(24, 165) rotate(-90)" font-size="15" fill="#262626" text-anchor="middle">sum_of_squared_distances</text>
+</svg>

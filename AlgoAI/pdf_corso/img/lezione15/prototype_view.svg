@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="310" viewBox="0 0 950 310">
+  <title>Cohesion and Separation</title>
+  <desc>Two clean vector diagrams, with plain unhighlighted captions.</desc>
+  <defs>
+    <style>
+      .shape { fill: none; stroke: #929292; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+      .dashed { fill: none; stroke: #222; stroke-width: 1.75; stroke-dasharray: 6 4; }
+      .dot { fill: #171717; }
+      .plus { fill: none; stroke: #171717; stroke-width: 1.8; stroke-linecap: square; }
+      .caption { fill: #4a4a4a; font-family: Georgia, "Times New Roman", serif; font-size: 25px; }
+    </style>
+  </defs>
+
+  <!-- Cohesion -->
+  <path class="shape" d="M70 73
+    C75 49 84 23 102 19
+    L124 17 Q135 18 140 32
+    L143 43 Q146 47 153 35
+    Q160 24 171 29
+    Q188 34 189 54 L190 69
+    Q202 65 210 82
+    Q221 103 214 124
+    Q210 137 202 143
+    Q216 156 216 174
+    Q215 193 198 199
+    Q182 204 158 192
+    L153 210 Q150 224 134 223
+    Q112 223 99 214
+    Q92 208 92 181
+    Q79 185 66 179
+    Q53 172 51 153
+    Q47 138 54 116
+    L63 78 Q65 72 70 73 Z"/>
+  <path class="dashed" d="M73 116 L140 115"/>
+  <path class="dashed" d="M140 115 L174 66"/>
+  <path class="dashed" d="M140 115 L183 155"/>
+  <circle class="dot" cx="73" cy="116" r="5.1"/>
+  <circle class="dot" cx="174" cy="66" r="5.1"/>
+  <circle class="dot" cx="183" cy="155" r="5.1"/>
+  <path class="plus" d="M140 108 V122 M133 115 H147"/>
+
+  <!-- Separation: left body -->
+  <path class="shape" d="M351 73
+    C356 48 365 22 383 19
+    L405 17 Q416 18 421 32
+    L424 43 Q428 47 434 35
+    Q441 24 452 29
+    Q469 34 469 54 L470 69
+    Q482 65 490 82
+    Q501 103 494 124
+    Q490 137 482 143
+    Q496 156 496 174
+    Q495 193 478 199
+    Q462 204 438 192
+    L433 210 Q430 224 414 221
+    Q392 221 379 212
+    Q372 206 372 179
+    Q359 183 346 177
+    Q333 170 332 151
+    Q328 136 335 114
+    L344 78 Q346 72 351 73 Z"/>
+  <circle class="dot" cx="352" cy="114" r="5.1"/>
+  <circle class="dot" cx="452" cy="65" r="5.1"/>
+  <circle class="dot" cx="463" cy="152" r="5.1"/>
+  <path class="plus" d="M416 103 V117 M409 110 H423"/>
+
+  <!-- Separation axis -->
+  <path class="dashed" d="M432 110 H758"/>
+  <path class="plus" d="M758 103 V117 M751 110 H765"/>
+
+  <!-- Separation: right body -->
+  <path class="shape" d="M710 61
+    Q709 41 713 32
+    Q722 23 741 21
+    L764 20 Q777 20 783 35
+    L787 51 Q805 45 825 44
+    Q844 43 853 58
+    L859 76 Q863 88 847 100
+    Q856 117 860 135
+    Q867 156 856 170
+    Q848 181 830 173
+    L827 199 Q824 213 807 218
+    Q791 224 778 208
+    L772 198 Q768 193 763 209
+    Q757 223 739 224
+    Q718 224 706 211
+    Q697 201 691 176
+    Q675 170 670 152
+    Q664 132 660 113
+    Q656 94 667 78
+    Q681 58 710 61 Z"/>
+  <circle class="dot" cx="738" cy="39" r="5.1"/>
+  <circle class="dot" cx="837" cy="83" r="5.1"/>
+  <circle class="dot" cx="687" cy="145" r="5.1"/>
+
+  <!-- Plain captions: no highlighting -->
+  <text class="caption" x="49" y="296">(a) Cohesion.</text>
+  <text class="caption" x="499" y="296">(b) Separation.</text>
+</svg>

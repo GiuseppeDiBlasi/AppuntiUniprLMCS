@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="330" viewBox="0 0 990 330">
+  <title>Cohesion and separation</title>
+  <desc>Two schematic illustrations showing cohesion and separation, with irregular cell-like outlines, dots, and dashed lines.</desc>
+  <defs>
+    <style>
+      .outline { fill: none; stroke: #8d8d8d; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+      .dash { fill: none; stroke: #222; stroke-width: 1.8; stroke-dasharray: 6.5 4.5; }
+      .dot { fill: #111; }
+      .caption { fill: #555; font-family: "Times New Roman", Times, serif; font-size: 27px; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- (a) Cohesion -->
+  <path class="outline" d="M92 80
+    C98 55 107 29 123 26
+    L141 24 Q151 26 157 39
+    L161 50 Q166 53 173 41
+    Q181 30 193 38
+    Q208 43 208 63
+    L209 78 Q219 74 226 88
+    Q239 111 232 132
+    Q227 146 218 151
+    Q232 164 233 181
+    Q232 200 215 207
+    Q199 214 176 199
+    L171 218 Q169 231 153 231
+    Q131 230 118 222
+    Q110 216 110 190
+    Q96 193 82 187
+    Q69 179 68 159
+    Q65 144 72 123
+    L82 84 Q84 79 92 80 Z"/>
+  <path class="dash" d="M91 124 L157 123"/>
+  <path class="dash" d="M157 123 L191 73"/>
+  <path class="dash" d="M157 123 L202 163"/>
+  <circle class="dot" cx="91" cy="124" r="5.1"/>
+  <circle class="dot" cx="191" cy="73" r="5.1"/>
+  <circle class="dot" cx="202" cy="163" r="5.1"/>
+
+  <!-- (b) Separation: left body -->
+  <path class="outline" d="M371 80
+    C377 55 386 29 402 26
+    L420 24 Q430 26 436 39
+    L440 50 Q445 53 452 41
+    Q460 30 472 38
+    Q487 43 487 63
+    L488 78 Q498 74 505 88
+    Q518 111 511 132
+    Q506 146 497 151
+    Q511 164 512 181
+    Q511 200 494 207
+    Q478 214 455 199
+    L450 218 Q448 231 432 228
+    Q410 228 397 220
+    Q389 214 389 188
+    Q375 191 361 185
+    Q348 177 348 157
+    Q345 142 352 121
+    L361 84 Q363 79 371 80 Z"/>
+  <circle class="dot" cx="370" cy="122" r="5.2"/>
+  <circle class="dot" cx="470" cy="72" r="5.2"/>
+  <circle class="dot" cx="480" cy="160" r="5.2"/>
+
+  <!-- dashed separation connections: left dots (370,122) (470,72) (480,160) -->
+  <!-- to right dots (755,46) (855,90) (705,153) -->
+  <path class="dash" d="M470 72 L755 46"/>
+  <path class="dash" d="M470 73 L855 90"/>
+  <path class="dash" d="M370 122 L755 48"/>
+  <path class="dash" d="M370 123 L855 91"/>
+  <path class="dash" d="M370 124 L705 153"/>
+  <path class="dash" d="M480 158 L755 50"/>
+  <path class="dash" d="M480 160 L855 93"/>
+  <path class="dash" d="M480 162 L705 155"/>
+
+  <!-- right body -->
+  <path class="outline" d="M728 69
+    Q727 48 731 39
+    Q740 31 758 29
+    L781 28 Q794 28 800 43
+    L804 59 Q822 53 842 51
+    Q861 50 870 65
+    L876 83 Q880 94 864 107
+    Q873 124 877 142
+    Q884 163 873 177
+    Q865 188 847 190
+    L844 211 Q841 224 824 229
+    Q808 235 795 219
+    L789 207 Q785 202 780 218
+    Q774 232 756 232
+    Q735 232 723 219
+    Q714 209 708 184
+    Q692 178 687 160
+    Q681 140 677 121
+    Q673 102 684 86
+    Q699 66 728 69 Z"/>
+  <circle class="dot" cx="755" cy="46" r="5.2"/>
+  <circle class="dot" cx="855" cy="90" r="5.2"/>
+  <circle class="dot" cx="705" cy="153" r="5.2"/>
+
+  <!-- captions -->
+  <text class="caption" x="67" y="313">(a) Cohesion.</text>
+  <text class="caption" x="517" y="313">(b) Separation.</text>
+</svg>
