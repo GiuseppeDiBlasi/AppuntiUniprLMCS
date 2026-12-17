@@ -285,3 +285,4 @@ Un *grafo di visibilità* è un grafo $"VG" = (V, E)$, tale che:
 
 Lo shortest path nel grafo di visibilità tra due punti $p$ e $q$ è la *distanza da usare per clusterizzare*.
 
+
