@@ -286,3 +286,307 @@ Un *grafo di visibilità* è un grafo $"VG" = (V, E)$, tale che:
 Lo shortest path nel grafo di visibilità tra due punti $p$ e $q$ è la *distanza da usare per clusterizzare*.
 
 
+== Valutazione del clustering
+
+Dopo aver fatto clustering, dobbiamo anche capire se abbiamo ottenuto un risultato valido oppure no.
+Adesso vediamo alcune tecniche di valutazione per le metodologie di clustering.
+
+Come già detto nelle scorse lezioni, un buon metodo di clustering produrrà cluster di *alta qualità* con:
+
+- *alta* similarità *intra*-classe
+- *bassa* similarità *inter*-classe
+
+La qualità del risultato è influenzata dalla misura di similarità utilizzata e dall'algoritmo di clustering scelto.
+
+La qualità di un buon metodo di clustering si valuta anche in base nella sua capacità di trovare *pattern nascosti*.
+
+Un problema per quanto riguarda il clustering, come visto a lezione, è che non esiste un numero corretto di cluster per un dato problema.
+
+#figure(
+  image("img/lezione14/clustering_comparison.svg", width: 60%),
+  caption: [Qui possiamo vedere un esempio dei vari risultati da parte di varie tecniche di clustering. Ma guardando nel modo in cui questi punti sono distribuiti, ha effettivamente senso fare clustering?],
+)
+
+A questo punto dobbiamo chiederci come facciamo a validare la bontà di un cluster? E perché ci serve valutarne la bontà?
+
+=== Misure per validare il clustering
+
+Ci serve valutare la bontà di un cluster per evitare di trovare pattern quando invece si tratta di rumore, poter comparare algoritmi diversi, per poter valutare due insiemi di cluster e comparare due cluster.
+
+Possiamo utilizzare due indici:
+
+- *External index*: Misura quanto i cluster individuati corrispondono ad etichette di classe fornite esternamente, quindi abbiamo delle conoscenze sui dati dei cluster
+  - Entropia
+- *Internal index*: Misura la qualità del clustering senza informazioni o conoscenza
+  - Sum of Squared Error (SSE)
+
+Possono essere chiamati *criteri* o, come in questo caso, *indici*.
+
+==== Indice interno, misura di correlazione
+
+Possiamo usare una misura di correlazione per valutare la qualità di un cluster.
+Abbiamo due matrici:
+
+- *Matrice di prossimità*: $(n times n)$ per gli $n$ oggetti.
+  - Similarità tra ogni coppia di oggetti. Dovrebbe essere $approx 1$ per coppie che stanno nello stesso cluster.
+
+- *Matrice di incidenza*: $(n times n)$
+  - Entry $(i, j) = 1$; allora due oggetti appartengono allo stesso cluster
+  - Entry $(i, j) = 0$; allora i due oggetti appartengono a cluster diversi
+
+Per ottenere la matrice di correlazione, andiamo a calcolare la correlazione tra le due matrici. Se abbiamo un'alta correlazione i punti che appartengono allo stesso cluster sono vicini.
+
+Se avessimo dei cluster costruiti sulla base della *densità* o *contiguità spaziale* dei punti questa misura non è più adatta.
+Questa misura di correlazione funziona molto bene su cluster *ipersferici*.
+
+#figure(image("img/lezione14/correlation_clusters.svg", width: 60%), caption: [Esempio di correlazione tra cluster.])
+
+#figure(
+  image("img/lezione14/similarity_matrix_clusters.svg", width: 60%),
+  caption: [Esempio di correlazione con heatmap.],
+)
+
+#figure(
+  image("img/lezione14/kmeans_random_similarity.svg", width: 60%),
+  caption: [Esempio con dati randomici e k-means come algoritmo di clustering.],
+)
+
+#figure(
+  image("img/lezione14/correlazione_DBSCAN.svg", width: 60%),
+  caption: [Esempio di correlazione con DBSCAN. La correlazione non è una buona misura di similarità per il metodo DBSCAN.],
+)
+
+=== Indice interno, SSE
+
+Per utilizzare la *sum of squared error* si deve definire un prototipo (centroide/medoide) degli elementi del cluster.
+L'indice SSE è un buon indice per confrontare due insiemi di clustering e sia due cluster; possiamo sfrutarlo anche per
+calcolare il numero ottimale di cluster nel metodo k-means.
+
+#figure(image("img/lezione14/sse_kmeans.svg", width: 60%), caption: [Calcolo SSE su k-means.])
+
+#pagebreak()
+
+==== Altre misure interne, coesione e separazione
+
+Abbiamo anche altri due indici interni, come la *coesione* e la *separazione*.
+
+La *coesione* misura l'affinità tra gli oggetti di un cluster, mentre la *separazione* misura quanto i cluster sono distinti e ben separati rispetto agli altri cluster.
+
+#figure(image("img/lezione14/cohesion_separation.svg", width: 60%), caption: [Misure di coesione e separazione.])
+
+#figure(
+  image("img/lezione14/prototype_view.svg", width: 60%),
+  caption: [View basata su prototipo, ovvero definizione di centroidi o medoidi.],
+)
+
+#figure(image("img/lezione14/cohesion_separation_graph_view.svg", width: 60%), caption: [View basata su grafo.])
+
+==== Altre misure interne, Silhouette Coefficient
+
+Il *Silhouette Coefficient* combina le idee della coesione e della seperation, per singoli punti, cluster singoli o risultati del clustering.
+
+#definition(name: "Silhouette Coefficient")[
+  Per un punto $i$:
+
+  - Sia $C_i$ il cluster di $i$
+  - Calcolare: $a_i$ = distanza media di $i$ dagli altri punti di $C_i$
+  - Calcolare: $b_i$ = distanza media minima di $i$ dai punti del cluster $C$ tale che $C != C_i$
+  - Silhouette Coefficient $s_i$ per il punto $i$:
+
+  $ s_i = frac((b_i - a_i), max(a_i, b_i)) $
+]
+
+#figure(image("img/lezione14/silhouette_score.svg", width: 60%), caption: [Silhouette Coefficient.])
+
+Il coefficiente di silhouette ha *sempre* valori compresi tra -1 e 1. Il caso -1 è quello che vogliamo evitare, perché significherebbe che $a_i > b_i$.
+Vogliamo avere un valore positivo, ovvero $a_i < b_i$, con $a_i$ molto piccolo ($approx 0$), in questo caso $s_i$ tende a 1.
+
+Su un *singolo cluster* il coefficiente è la media dei coefficienti di tutti i punti del cluster.
+Per un *clustering completo* è la media dei coefficienti di tutti i punti.
+
+=== Metodo del gomito
+
+Il *metodo del gomito* utilizza un grafico tra la somma intra-cluster dei quadrati delle distanze tra i punti di ciascun cluster e il rispettivo centroide, e il numero di cluster ($K$).
+
+Per determinare il numero ottimale di cluster, si seleziona un valore tale per $K$ nel punto di 'gomito', o il punto dopo dove l'errore inizia a diminuire in modo lineare.
+
+#figure(
+  image("img/lezione14/metodo_gomito.svg", width: 60%),
+  caption: [Metodo del gomito.],
+)
+
+Nell'immagine qui sopra non abbiamo un punto di flesso molto marcato, valori ottimali per $K$ possono essere sia 5, 6 o 7.
+
+==== Calinski Harbasz
+
+Un altro metodo come il punteggio *Calinski Harbasz* che permette di calcolare il rapporto di dispersione tra
+e all'interno dei cluster, quindi incorpora anche le informazioni sulla distanza tra i cluster. Più è alto il punteggio, migliore è la prestazione.
+
+È anche noto come criterio del rapporto di varianza ed è definito come:
+
+#pagebreak()
+
+#definition(name: "Metodo Calinski Harbasz")[
+  $ s = frac("tr"(B_k), "tr"(W_k)) times frac(n_E - k, k - 1) $
+
+  - $"tr"(B_k)$, è la traccia della matrice di dispersione tra i gruppi
+  - $"tr"(W_k)$, è la traccia della matrice di dispersione all'interno del cluster definita da:
+    - $W_k = sum_(q=1)^k sum_(x in C_q) (x - c_q) (x - c_q)^T$
+    - $B_k = sum_(q=1)^k n_q (c_q - c_E) (c_q - c_E)^T$
+
+  - $C_q$, punti del cluster $q$
+  - $n_q = |C_q|$
+  - $c_q$, centroide del cluster q
+  - $E$, l'insieme globale di punti
+  - $n_E = |E|$
+  - $c_E$, centroide del cluster $E$
+
+]
+
+#figure(image("img/lezione14/calinski_harabasz_elbow.svg", width: 60%), caption: [Metodo Calinski Harbasz.])
+
+Dal grafico possiamo vedere che il valore ottimale di $K$ sia 6. Sebbene il punteggio Calinski Harbasz sia
+veloce da calcolare, è generalmente più alto per i cluster convessi rispetto ad altri tipi di cluster, come i cluster di densità.
+
+=== Indice Davis-Bouldin
+
+L'indice *Davis-Bouldin* è  definito come la misura di somiglianza media di ciascun cluster con il suo cluster più simile.
+La somiglianza è data dal rapporto tra le distanze all'interno del cluster e le distanze tra i cluster. In questo modo, cluster più distanti
+e meno dispersi porteranno a un punteggio migliore.
+
+L'indice è generalmente più alto per i cluster convessi rispetto ad altri tipi di cluster, per esempio come i cluster basati su densità.
+
+#definition(name: "Indice Davis-Bouldin")[
+  È definito come la similarità media tra ogni cluster $C_i, i = 1, dots, k$, ed il cluste più simile ad esso $C_j$:
+
+  $ "DB" = 1/k sum_(i = 1)^k max_(i != j) R_(i j) $
+
+  con:
+
+  $ R_(i j) = frac(s_i + s_j, d_(i j)) $
+
+  - $s_i$, distanza media tra ogni punto del cluster $i$ ed il suo centroide
+  - $d_(i j)$, distanza tra i centroidi del cluster $i$ e $j$
+]
+
+
+
+
+#figure(image("img/lezione14/davies_bouldin_clustering.svg", width: 60%), caption: [Esempio di indice Davis-Bouldin.])
+
+#figure(
+  image("img/lezione14/db_index_clusters.svg", width: 60%),
+  caption: [In questo caso si puo usare l'indice Davis-Bouldin anche per determinare la presenza di una struttura di clustering.],
+)
+
+
+== Criteri interni per gerarchie
+
+Come facciamo a stabilire se una gerarchia fitta bene i dati su cui l'abbiamo calcolata?
+Oppure se possiamo fidarci di un determinato risultato di clustering gerarchico?
+
+Potremmo usare la *Cophenetic correlation coefficient (CPCC)* e la *cophenetic distance*.
+La cophenetic distance indica il livello di un dendrogramma dove due oggetti sono stati messi nello stesso cluster per la prima volta
+
+#figure(image("img/lezione14/dendrogram.svg", width: 60%), caption: [Esempio di cophenetic distance.])
+
+
+#definition(name: "Cophenetic distnace")[
+
+  La cophenetic distance misura quanto sono simili due oggetti 'dato l'albero', cioè la misura di distanza espressa dall'albero.
+  $
+    italic("CPCC") = (
+    1/M sum_(i,j) d(i,j) d_c(i,j) - m_d m_c
+    ) / (
+    sqrt(1/M sum_(i,j) d^2(i,j) - m_d)
+    sqrt(1/M sum_(i,j) d_C^2(i,j) - m_C)
+    ) quad "con" 1 <= i < j <= n
+  $
+
+  - $m_D = 1/M sum_(i, j) d(i, j)$, misura la correlazione tra la distanza derivante dai dati e la distanza derivante dal dendrogramma che spiega i dati.
+
+  - $m_C = 1/M sum_(i, j) d_c (i, j)$, CPCC varia tra -1 e 1, più e vicino a 1 e migliore è il risultato di clustering. Più è vicino ad 1 e più alta è la correlazione, se è più vicino a -1 allora sono anti-correlate.
+]
+
+== Misure esterne o supervisionate
+
+Abbiamo misure *classification based*, che sono simili a quelle utilizzate per valutare i classificatori sulla base della capacità di riconoscere
+correttamente l'appartenenza di un *test item* alla classe corretta.
+Quindi vogliamo misurare la capacità dell'algoritmo di clustering nel ritrovare le classi presenti nel dataset di test.
+
+Per valutare si prende un dataset classificato, e si va a partizionarlo in classi disgiunte, si ignora l'etichetta della classe, si applica l'algoritmo di clustering e si valuta il risultato ottenuto.
+
+Per validare il risultato usiamo *precision*, *recall* e *F-measure*
+
+Le usiamo per validare un singolo cluster $i$ rispetto alla classe $j$:
+
+- $m$, numero totale di elementi da clusterizzare
+- $m_i$, numero di elementi del cluster $i$
+- $m_j$, numero di elementi della classe $j$
+- $m_(i j)$, numero di elementi del cluster $i$ appartenenti alla classe $j$
+
+- *precision*, $p_(i j) = m_(i j) / m_i$
+- *recall*, $r_(i j) = m_(i j) / m_j$
+
+Per estendere queste misure a un clustering completo, per ogni cluster scegliamo la massima precision, o la massima recall.
+Sommiamo su tutti i cluster precision, recall e F-measure.
+
+=== Purezza ad entropia di un clustering
+
+Per la *purezza* di un clustering seguiamo lo stesso concetto della precisione, ovvero la probabilità che un membro del cluster $i$ appartenga alla classe $j$.
+
+- Purezza di un *singolo cluster*, uguale a 1 se tutti appartengono ad una sola classe, quindi: $p_i = max_j p_(i j)$
+
+- Purezza del *clustering completo*: $p = sum_(i = 1)^k frac(m_i, m) p_i$
+
+Mentre per l'*entropia* di un clustering:
+
+- Entropia del *singolo cluster*: se è uguale a 0, tutti appartengono ad una sola classe, altrimenti: $e_i = sum_(j = 1)^L p_(i j) log(p_(i j))$ \ questo indica come si distribuiscono i punti nel cluster.
+
+- Entropia del *clustering completo*: $e = sum_(i = 1)^K frac(m_i, m) e_i$
+
+=== Matrici di incidenza
+
+Come misure esterne abbiamo anche le *matrici d'incidenza*:
+
+- Matrice di *incidenza per il clustering* $(n times n)$
+  - Entry $(i, j) = 1$, i due oggetti appartengono allo stesso cluster
+  - Entry $(i, j) = 0$, i due oggetti appartengono a cluster diversi
+
+- Matrice di *incidenza per le classi note* $(n times n)$
+  - Entry $(i, j) = 1$, i due oggetti appartengono alla stessa classe
+  - Entry $(i, j) = 0$, i due oggetti appartengono a classi differenti
+
+Su queste matrici possiamo calcolarne la *correlazione*, oppure misurare la vicinanza tramite una misura di *similarità per dati binari*
+
+- $f_(01)$ = numero di coppie $i, j$ con classe differente e cluster uguale
+- $f_(10)$ = numero di coppie $i, j$ con classe uguale e cluster differente
+- $f_(11)$ = numero di coppie $i, j$ con classe uguale e cluster uguale
+
+Su queste misure possiamo applicare la *similarità di Jaccard*:
+
+$ italic("jaccard_sim") = frac(f_(11), f_(01) + f_(10) + f_(11)) $
+
+
+== Identificare gli outlier
+
+Un problema con le metdologie di clustering è che alcuni metodi non tengono conto degli outlier dei dati. Questo può influenzare il risultato dell'algoritmo di clustering, soprattutto se è un algoritmo basato su centroidi o medoidi.
+
+Gli outlier sono oggetti molto differenti dal resto di tutti gli altri dati. Un esempio di outlier possono essere le frodi bancarie, o pazienti con sintomi completamente diversi ma con la stessa malattia.
+
+Prima di fare classificazione, conviene fare clustering, e prima ancora di applicare un algoritmo di clustering conviene fare *outlier detection*.
+Si usa *DBSCAN* che è in grado di fare outlier detection.
+
+Per identificare gli outlier si usano diversi fattori, come la *Local outlier factor (LOF)*:
+- Essere un outlier in base al comportamento del suo vicinato
+- Definire un grado di outlierness, cioè il local outlier factor (quanto è isolato un oggetto a confronto al suo intorno)
+
+Si può usare la *K-distance(p)* di un oggetto $p$, che è la massima distanza di $p$ dai suoi $k$ più vicini punti. $K$ per i metodi come DBSCAN è il _MinPts_, ovvero il minimo numero di punti per poter definire un cluster.
+
+Possiamo definire anche una versione alternativa della densità, come la *K-distance intorno*, dove $N_("k-distance"(p)) (p)$ sono i $k$ punti la cui distanza è al massimo k-distance da $p$.
+
+Un'altra tecnica di identificazione degli outlier si basa sulla *reachability distance*, definita come: reach-dist$(p, o)$, dove $o$ è un punto dell'intorno di p con raggio MinPts-distance.
+
+$ "reach-dist"(p, o) = max{d(p, o), "MinPts-distance"(o)} $
+
+#figure(image("img/lezione14/reachability_distance.svg", width: 60%), caption: [Esempio di reachability distance.])
