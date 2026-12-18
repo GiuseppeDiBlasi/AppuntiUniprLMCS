@@ -590,3 +590,20 @@ Un'altra tecnica di identificazione degli outlier si basa sulla *reachability di
 $ "reach-dist"(p, o) = max{d(p, o), "MinPts-distance"(o)} $
 
 #figure(image("img/lezione14/reachability_distance.svg", width: 60%), caption: [Esempio di reachability distance.])
+
+Per finire abbiamo anche altre due metriche:
+
+#let mp = $italic("MinPts")$
+#let lrd = $italic("lrd")$
+#let LOF = $italic("LOF")$
+
+
+- *Local reachability distance*: $lrd_mp (p) = abs(N_mp (p)) / (sum_(o in N_mp (p)) "reach-dist"_mp (p, o))$
+
+#v(0.5cm)
+
+- *Local outlier factor*: $LOF_mp (p) = 1 / abs(N_mp (p)) sum_(o in N_mp (p)) (lrd_mp (o)) / (lrd_mp (p))$
+
+Se *LOF* = 1 allora p non è un outlier.
+
+Per valori alti per LOF p è un outlier perché la distanza tra $p$ e $o$ è grande e sarà al numeratore nella sommatoria, mentre al denominatore avremo le MinPts-distance di $o$ le quali saranno piccole.
