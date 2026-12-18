@@ -3,7 +3,7 @@
 )
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 
-= Lezione 14 del 6 novembre 2026
+= Lezione 14, 15, 16; dal 6 novembre al 13 novembre 2026
 
 Riprendiamo con le metodologie di clustering gerarchico, ci eravamo fermati al
 metodo CURE, adesso introduciamo il metodo *Chameleon*.

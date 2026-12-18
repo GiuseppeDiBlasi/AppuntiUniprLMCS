@@ -30,7 +30,7 @@
 #include "lezione11.typ"
 #include "lezione12.typ"
 #include "lezione13.typ"
-#include "lezione14.typ"
-#include "lezione15.typ"
+#include "lezione14_15_16.typ"
+#include "lezione17.typ"
 
 #exam-appendix()
