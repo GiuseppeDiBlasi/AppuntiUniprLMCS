@@ -32,5 +32,6 @@
 #include "lezione13.typ"
 #include "lezione14_15_16.typ"
 #include "lezione17.typ"
+#include "lezione18.typ"
 
 #exam-appendix()
