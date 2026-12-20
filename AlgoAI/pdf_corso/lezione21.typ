@@ -176,7 +176,7 @@ Per la codifica possiamo avere una codifica *binaria*, *ottale* e *esadecimale*.
 
 #pagebreak()
 
-=== Selezione
+=== Operatori di selezione
 
 Diamo un'occhiata ai vari operatori di selezione.
 
@@ -245,4 +245,285 @@ Ci permette di mantenere la diversità nella popolazione con un alta precisione.
 
 #pagebreak()
 
-=== Crossover
+=== Operatori di crossover
+
+#definition(name: "Punto singolo")[
+  Avviene uno scambio di informazione genetica dai genitori a partire da un punto di sovrapposizione scelto casualmente.
+  Una generalizzazione è utilizzare un crossover a $k$ punti.
+]
+
+#figure(image("img/lezione21/crossover_binario.svg", width: 70%), caption: [Esempio di crossover a punto singolo.])
+
+È facile da implementare, ma è possibile ottenere una prole poco differenziata rispetto ai genitori.
+
+#separator()
+
+#definition(name: "Crossover uniforme")[
+  Ogni gene di un genitore viene scambiato con una certa probabilità con l'elemento corrispondente dell'altro genitore.
+]
+
+#figure(image("img/lezione21/crossover_uniforme.svg", width: 70%), caption: [Esempio di crossover uniforme.])
+
+Non abbiamo biasa nell'esplorazione e abbiamo anche un buon potenziale ricombinatorio.
+È possibile ottenere una prole poco differenziata rispetto ai genitori.
+
+#separator()
+
+#definition(name: "Match parziale (PMX)")[
+  + Scegli un segmento di P1 da copiare nel figlio
+  + A partire dal primo punto di sovrapposizione, guarda quale elemento di P2 non è stato copiato
+  + Per ciascuno di questi geni $i$ , guarda quale elemento $j$ è stato copiato da P1 al suo posto
+  + Metti i nella posizione occupata da j in P2
+  + Se la posizione occupata da j è già occupata da un altro valore k, metti i nella posizione occupata da k in P2
+  + Ripeti finch ́e non trovi una posizione valida per i
+  + Riempi le restanti posizioni del figlio con i valori corrispondenti da P2
+]
+
+Velocità di convergenza bilanciata.
+
+#figure(image("img/lezione21/pmx_crossover.svg", width: 70%), caption: [Esempio di match parziale.])
+
+#separator()
+
+#definition(name: "Ordinato (OX)")[
+  Si copia una o più parti di un genitore, andando a riempire le restanti posizioni con valori non già presenti presi dal secondo genitore, seguendo un criterio d'ordine, ad esempio l'ordine di comparsa.
+]
+
+#figure(
+  image("img/lezione21/order_crossover.svg", width: 70%),
+  caption: [Esempio di order-crossover, nel figlio le informazioni devono rispettare l'ordine in cui compaiono nei due genitori.],
+)
+
+Buona esplorazione nello spazio di ricerca a discapito di una perdita di informazione sugli individui delle generazioni precedenti.
+
+#separator()
+
+#definition(name: "Precedence preserving (PPX)")[
+  Utilizza una maschera che specifica quale dei genitori dovrà contribuire all'$i$-esimo gene.
+  Per ciascun gene della prole, va a prendere il primo gene del genitore in ordine di comparsa che non è ancora stato utilizzato all'interno del figlio.
+
+]
+
+Abbiamo una buona generazione della prole ma possiamo avere possibili ridondande.
+
+#figure(image("img/lezione21/cruce_maschera.svg", width: 70%), caption: [Esempio di Precedence preserving.])
+
+// no separator perché l'immagine copre un'intera pagina
+
+#definition(name: "Shuffle")[
+  + Mescola i geni di ciascun genitore secondo uno schema
+  + Effettua crossover a punto singolo
+  + Riordina i geni di ciascun genitore secondo lo schema usato nel passo 1
+]
+
+#figure(image("img/lezione21/shuffle_crossover.svg", width: 70%), caption: [Esempio di crossover shuffle.])
+
+Lo shuffle aiuta con la diversificazione nella popolazione, il suo utilizzo è limitato.
+
+#separator()
+
+#definition(name: "Reduced Surrogate")[
+  + Ispeziona i genitori e crea una lista di tutte le posizioni in cui i genitori hanno geni diversi
+  + Seleziona un punto casuale tra quelli individuati
+  + Effettua un crossover a punto singolo
+
+]
+
+#figure(image("img/lezione21/reduced_surrogate.svg", width: 70%), caption: [Esempio di reduced surrogate.])
+
+Permette di mantenere la diversità nella popolazione e ha buone performance su problemi di ottimizzazione piccoli, questo a discapito di una convergenza prematura.
+
+#separator()
+
+#definition(name: "Crossover cycle")[
+  + Individua i cicli nei genitori $P 1$ e $P 2$
+  + Prendi il primo elemento $i$ di $P 1$ non ancora appartenente ad un ciclo
+  + Guarda l'elemento $j$ di $P 2$ nella stessa posizione di $i$
+  + Vai all'elemento di $P 1$ contenente lo stesso valore di $j$
+  + Ripeti i passi 2 e 3 finché non torni ad $i$
+  + Metti gli elementi del ciclo 1 appartenenti a $P 1$ nel primo figlio e quelli appartenenti a $P 2$ al secondo figlio
+  + Metti gli elementi del ciclo 2 appartenenti a $P 2$ nel primo figlio e quelli appartenenti a $P 1$ al secondo figlio
+  + Ripeti l'alternanza per ogni ciclo rimasto
+]
+
+#figure(image("img/lezione21/cycle_crossover.svg", width: 70%), caption: [Esempio di cross-over cycle.])
+
+Il crossover cycle ci garantisce un'esplorazione senza bias ma a discapito di una convergenza prematura.
+
+#separator()
+
+Ovviamente tutte queste tecniche di crossover possono essere combinate per ottenere diversi risultati, sfruttando le potenzialità di un metodo in determinate circostanze.
+
+#figure(image("img/lezione21/crossover_tecniche.svg"), caption: [Tecniche di crossover e combinazioni.])
+
+#pagebreak()
+
+=== Operatori di mutazione
+
+#let blu = rgb("#b4c7e7")
+#let rosso = rgb("#ff5050")
+
+// Una riga di celle numerate
+#let riga(valori, blu-idx: (), rosso-idx: (), scala: 1) = {
+  let w = 22pt * scala
+  let h = 20pt * scala
+  stack(dir: ltr, ..valori
+    .enumerate()
+    .map(((i, v)) => {
+      let c = if rosso-idx.contains(i) { rosso } else if blu-idx.contains(i) { blu } else { white }
+      box(
+        width: w,
+        height: h,
+        fill: c,
+        stroke: 0.7pt * scala + black,
+        align(center + horizon, text(size: 12pt * scala, str(v))),
+      )
+    }))
+}
+
+// Freccia a blocco tra i due array
+#let freccia(scala: 1) = {
+  let u = scala * 1pt
+  polygon(
+    fill: white,
+    stroke: 1pt * scala + black,
+    (0 * u, 6 * u),
+    (28 * u, 6 * u),
+    (28 * u, 0 * u),
+    (44 * u, 12 * u),
+    (28 * u, 24 * u),
+    (28 * u, 18 * u),
+    (0 * u, 18 * u),
+  )
+}
+
+// Freccia curva del dislocamento (dalla cella `da` alla cella `a`)
+#let salto(da, a, scala: 1) = {
+  let w = 22pt * scala
+  let hh = 20pt * scala
+  let x1 = (da + 0.5) * w
+  let x2 = (a + 0.5) * w
+  place(top + left, dy: -hh, curve(
+    stroke: 0.8pt * scala + black,
+    curve.move((x1, hh)),
+    curve.cubic((x1, 0pt), (x2, 0pt), (x2, hh)),
+  ))
+  place(top + left, dx: x2 - 3pt * scala, dy: -7pt * scala, polygon(
+    fill: black,
+    (0pt, 0pt),
+    (6pt * scala, 0pt),
+    (3pt * scala, 7pt * scala),
+  ))
+}
+
+// Un esempio completo: array prima -> freccia -> array dopo
+#let esempio(
+  sx,
+  dx,
+  blu-sx: (),
+  blu-dx: (),
+  rosso-sx: (),
+  rosso-dx: (),
+  salto-da-a: none,
+  scala: 1,
+) = pad(
+  top: if salto-da-a != none { 20pt * scala } else { 0pt },
+  grid(
+    columns: 3,
+    column-gutter: 14pt * scala,
+    align: horizon,
+    box({
+      riga(sx, blu-idx: blu-sx, rosso-idx: rosso-sx, scala: scala)
+      if salto-da-a != none { salto(..salto-da-a, scala: scala) }
+    }),
+    freccia(scala: scala),
+    riga(dx, blu-idx: blu-dx, rosso-idx: rosso-dx, scala: scala),
+  ),
+)
+
+// ---- I tre esempi (cambia `scala` per ognuno) ----
+
+#definition(name: "Dislocamento")[
+  // Dislocamento
+  #esempio(
+    (7, 4, 2, 6, 1, 8, 3, 9, 10, 5),
+    (7, 4, 2, 8, 3, 9, 6, 1, 10, 5),
+    blu-sx: (5, 6, 7),
+    rosso-sx: (2,),
+    blu-dx: (3, 4, 5),
+    rosso-dx: (2,),
+    salto-da-a: (6, 2),
+    scala: 0.8,
+  )
+]
+
+#definition(name: "Inversione")[
+  // Inversione
+  #esempio(
+    (7, 4, 2, 6, 1, 8, 3, 9, 10, 5),
+    (7, 4, 2, 3, 8, 1, 6, 9, 10, 5),
+    blu-sx: (3, 4, 5, 6),
+    blu-dx: (3, 4, 5, 6),
+    scala: 0.8,
+  )
+]
+
+#definition(name: "Scramble")[
+
+
+  // Scramble
+  #esempio(
+    (7, 4, 2, 6, 1, 8, 3, 9, 10, 5),
+    (7, 4, 8, 1, 6, 3, 2, 9, 10, 5),
+    blu-sx: (2, 3, 4, 5, 6),
+    blu-dx: (2, 3, 4, 5, 6),
+    scala: 0.8,
+  )
+]
+
+//#figure(image("img/lezione21/operatori_mutazione.svg", width: 70%), caption: [Operatori di mutazione.])
+
+Un problema da affrontare quando si usano gli operatori di mutazione è quanto deve mutare il cromosoma affinché sia un buon risultato?
+
+== Algoritmi genetici - varianti
+
+#definition(name: "Binary coded genetic algorithm")[
+  È  la variante più nota, si basa sulla rappresentazione binaria dei cromosomi.
+  Ha un'implementazione veloce ma richiede di convertire il problema in formato binario.
+
+  Ha una bassa precisione
+]
+
+#separator()
+
+#definition(name: "Real coded genetic algorithm")[
+  Ha una rappresentazione basata su valore, ovvero sui numeri reali. È un algoritmo semplice, robusto, efficiente ed accurato.
+
+  Presenta una convergenza prematura ed è necessario definire gli operatore di crossover e di mutazione.
+]
+
+#separator()
+
+#definition(name: "Multi-Objective gentic algorithm")[
+  È stato ideato per problemi di ottimizzazione multiobiettivo.
+  Come obiettivo ha quello di convergenza, diversità e copertura.
+
+  Esistono due varianti:
+  - Basati su Pareto: si basano sul concetto di efficienza paretiana ma hanno performance scarse su problemi reali.
+  - Basati su decomposizione: decompongono il problema in sottoproblemi più semplici, i sottoproblemi sono risolvibili in parallelo. È possibile la cooperazione tra sottoproblemi simili mediante scambio di soluzioni.
+]
+
+#separator()
+
+#definition(name: "Hybrid genetic algorithm")[
+  È  una combinazione dell'algoritmo genetico (GA) e altre tecniche.
+
+  Come obiettivo ha quello di creare un algoritmo efficiente ed efficace mantenendo i punti forti dei singoli componenti.
+
+  Esempi:
+  - GA + logica fuzzy, item GA + ricerca locale (TS, SA, ...)
+  - GA + *intelligenza di sciame* (ACO, PSO, ...)
+
+]
+
+== Intelligenza di sciame (Swarm intelligence)
