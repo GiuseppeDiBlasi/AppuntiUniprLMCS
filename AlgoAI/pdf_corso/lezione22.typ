@@ -348,7 +348,107 @@ Ci sarebbero anche altri problemi da affrontare come:
 - Giochi multiplayer
 - Branching factor e potenza di calcolo
 
+#pagebreak()
+
 == Problema dell'orizzonte
 
+Un lungo periodo di quiescenza può precedere un rapido ed inevitabile peggioramento dell'utilità. Se il taglio in profondità è avvenuto in questa 'zona', valuta positivamente uno stato che è invece disastroso.
 
+#figure(image("img/lezione22/problema_orizzonte.svg"), caption: [Problema dell'orizzonte.])
 
+== Eccessiva fiducia nell'euristica
+
+Una valutazione molto irregolare fra i nodi 'fratelli' è rischiosa, soprautto se usiamo Alpha-Beta. Ci servirebbe un'ulteriore ricerca nel sottoramo per accetarsi della bontà della valutazione.
+
+#figure(
+  image("img/lezione22/diagramma_fiducia_euristica.svg", width: 70%),
+  caption: [Esempio di eccessiva fiducia nell'euristica.],
+)
+
+== Alberi di ricerca ExpectiMAX
+
+In alcuni casi non siamo a conoscenza di quale possa essere il risultato di un'azione, per esempio nel solitario non siamo a conoscenza della carta successiva, o in Pacman i fantasmi agiscono in modo casuale.
+
+In questo caso possiamo applicare una ricerca di tipo expectiMAX:
+
+- Cambia i nodi, come i nodi $#ib_min$, eccetto che l'outcome è casuale
+- Calcola le utilità attese
+- Scegli i nodi $#ib_max$ come in minimax
+- I nodi cambiati prendono la media di valore dei figli
+
+#figure(image("img/lezione22/expectiMAX.svg", width: 40%), caption: [Esempio di albero expectiMAX.])
+
+== Utilità massima attesa
+
+#definition(name: "Principio di utilità massima attesa")[
+  Un agente dovrebbe scegliere l'azione che massimizza la sua utilità attesa, data la sua conoscenza.
+
+  - Processo generale per il processo decisionale
+  - Spesso preso come definizione di razionalità
+]
+
+Un richiamo del concetto di Probabilità:
+- *oggettivista / frequentista*:
+  - Medie su esperimenti ripetuti
+  - Per esempio. stima empiricamente P(pioggia) dall'osservazione storica
+  - Affermazione su come andranno gli esperimenti futuri (nel limite)
+  - Nuove evidenze cambiano la classe di riferimento
+  - Fa pensare a eventi intrinsecamente casuali, come tirare i dadi
+- *soggettivista/bayesiana*:
+  - Gradi di convinzione sulle variabili non osservate
+  - Per esempio, la convinzione di pacman che il fantasma girerà a sinistra, dato lo stato
+  - Impara spesso le probabilità dalle esperienze passate (più avanti)
+  - Nuove prove aggiornano le convinzioni (più avanti)
+
+=== Valore atteso e utilità
+
+#definition(name: "Valore atteso")[
+  Il valore atteso di una funzione è il suo output medio, ponderato da una data distribuzione sugli input
+]
+
+#definition(name: "Utilità")[
+  Le utilità sono funzioni dai risultati a numeri reali che descrivono le preferenze di un agente.
+
+  - Teorema: qualsiasi insieme di preferenze tra i risultati può essere riassunto come funzione di utilità, a condizione che le preferenze soddisfino determinate condizioni.
+
+  In generale, scriviamo algoritmi in cui le utilità sono implicite e invece emergono le azioni.
+]
+
+== Ricerca ExpectiMAX
+
+Nella ricerca ExpectiMAX abbiamo un modello probabilsitico di come la volontà dell'aversario, o dell'ambiente, può comportarsi in qualsiasi stato.
+
+- Il modello potrebbe essere una semplice distribuzione uniforme, tiro di un dado.
+- Il modello potrebbe essere sofisticato e richiedere una grande quantità di calcolo.
+- Abbiamo un nodo per ogni risultato fuori dal nostro controllo: avversario o ambiente.
+- Il modello può portare anche a probabili azioni contraddittorie.
+
+Avere una convinzione probabilistica sull'azione di un agente non significa che quell'agente sta lanciando delle monete.
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (auto, horizon),
+  [
+    ```C
+    def value(s)
+      if s is a max node return maxValue(s)
+      if s is an exp node return expValue(s)
+      if s is a terminal node return evaluation(s)
+
+    def maxValue(s)
+      values = [value(s') for s' in successors(s)]
+      return max(values)
+
+    def expValue(s)
+      values = [value(s') for s' in successors(s)]
+      weights = [probability(s, s') for s' in successors(s)]
+      return expectation(values, weights)
+    ```
+  ],
+  [
+    #figure(image("img/lezione22/expctiMAX_pacman.svg", width: 70%))
+  ],
+)
+#pagebreak()
+== Algoritmo $"MAX"^N$

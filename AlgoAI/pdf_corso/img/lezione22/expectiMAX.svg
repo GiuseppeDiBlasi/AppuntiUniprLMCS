@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" width="460" height="360" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937" />
+    </marker>
+  </defs>
+
+  <rect width="460" height="360" fill="#ffffff" />
+
+  
+  <line x1="210" y1="68" x2="122" y2="146" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="210" y1="68" x2="298" y2="146" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  
+  <line x1="115" y1="186" x2="72" y2="282" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="115" y1="186" x2="158" y2="282" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  
+  <line x1="305" y1="186" x2="262" y2="282" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="305" y1="186" x2="348" y2="282" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  
+  <polygon points="210,24 184,68 236,68" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5" stroke-linejoin="round" />
+  <text x="252" y="54" font-size="24" font-weight="700" fill="#000000">max</text>
+
+  
+  <circle cx="115" cy="166" r="21" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5" />
+  <circle cx="305" cy="166" r="21" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5" />
+  <text x="342" y="174" font-size="24" font-weight="700" fill="#000000">chance</text>
+
+  
+  <rect x="46" y="284" width="46" height="46" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5" />
+  <text x="69" y="315" font-size="22" font-weight="500" fill="#111827" text-anchor="middle">10</text>
+
+  <rect x="136" y="284" width="46" height="46" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5" />
+  <text x="159" y="315" font-size="22" font-weight="500" fill="#111827" text-anchor="middle">4</text>
+
+  <rect x="238" y="284" width="46" height="46" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5" />
+  <text x="261" y="315" font-size="22" font-weight="500" fill="#111827" text-anchor="middle">5</text>
+
+  <rect x="328" y="284" width="46" height="46" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5" />
+  <text x="351" y="315" font-size="22" font-weight="500" fill="#111827" text-anchor="middle">7</text>
+</svg>

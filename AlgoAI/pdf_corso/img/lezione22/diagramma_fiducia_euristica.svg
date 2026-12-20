@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" font-family="&#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif">
+  <rect width="820" height="380" fill="#ffffff" rx="10" />
+
+  
+  <text x="58" y="66" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">MAX</text>
+  <text x="58" y="182" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">MIN</text>
+
+  
+  <line x1="440" y1="68" x2="255" y2="168" stroke="#0f172a" stroke-width="2.2" />
+  <line x1="440" y1="68" x2="625" y2="168" stroke="#0f172a" stroke-width="2.2" />
+
+  
+  <line x1="255" y1="184" x2="145" y2="292" stroke="#0f172a" stroke-width="2" />
+  <line x1="255" y1="184" x2="218" y2="292" stroke="#0f172a" stroke-width="2" />
+  <line x1="255" y1="184" x2="292" y2="292" stroke="#0f172a" stroke-width="2" />
+  <line x1="255" y1="184" x2="365" y2="292" stroke="#0f172a" stroke-width="2" />
+
+  
+  <line x1="625" y1="184" x2="515" y2="292" stroke="#0f172a" stroke-width="2" />
+  <line x1="625" y1="184" x2="588" y2="292" stroke="#0f172a" stroke-width="2" />
+  <line x1="625" y1="184" x2="662" y2="292" stroke="#0f172a" stroke-width="2" />
+  <line x1="625" y1="184" x2="735" y2="292" stroke="#0f172a" stroke-width="2" />
+
+  
+  <polygon points="440,36 416,78 464,78" fill="#00c49a" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round" />
+
+  
+  <polygon points="231,158 279,158 255,200" fill="#00c49a" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="601,158 649,158 625,200" fill="#00c49a" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round" />
+
+  
+  <text x="292" y="182" font-size="20" font-weight="600" fill="#1e293b">99</text>
+  <text x="662" y="182" font-size="20" font-weight="600" fill="#1e293b">100</text>
+
+  
+  <polygon points="145,274 124,312 166,312" fill="#00c49a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+  <text x="145" y="340" font-size="18" fill="#1e293b" text-anchor="middle">99</text>
+
+  <polygon points="218,274 197,312 239,312" fill="#00c49a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+  <text x="218" y="340" font-size="18" fill="#1e293b" text-anchor="middle">1000</text>
+
+  <polygon points="292,274 271,312 313,312" fill="#00c49a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+  <text x="292" y="340" font-size="18" fill="#1e293b" text-anchor="middle">1000</text>
+
+  <polygon points="365,274 344,312 386,312" fill="#00c49a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+  <text x="365" y="340" font-size="18" fill="#1e293b" text-anchor="middle">1000</text>
+
+  
+  <polygon points="515,274 494,312 536,312" fill="#00c49a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+  <text x="515" y="340" font-size="18" fill="#1e293b" text-anchor="middle">100</text>
+
+  <polygon points="588,274 567,312 609,312" fill="#00c49a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+  <text x="588" y="340" font-size="18" fill="#1e293b" text-anchor="middle">101</text>
+
+  <polygon points="662,274 641,312 683,312" fill="#00c49a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+  <text x="662" y="340" font-size="18" fill="#1e293b" text-anchor="middle">102</text>
+
+  <polygon points="735,274 714,312 756,312" fill="#00c49a" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+  <text x="735" y="340" font-size="18" fill="#1e293b" text-anchor="middle">100</text>
+</svg>
