@@ -101,6 +101,16 @@ In questo grafico non devono comparire linee, forme o altre strutture regolari.
 
 #figure(image("img/lezione19/test_casualita.svg"), caption: [Esempio di test di casualità.])
 
+#note[
+  Per stabilire se una sequenza generata sia casuale potremmo anche studiare la probabilità con cui ogni elemento compare all'interno della sequenza.
+
+  Per esempio se consideriamo di generare una sequenza casuale formata dai numeri ${0, 1, 2}$, ci aspettiamo che ogni numero occorra all'interno della sequenza con la stessa probabilità.
+  Questo però significa che se dovessimo generare la sequenza: $012012012012dots$
+
+  Andando a studiare la frequenza di ogni singolo numero otterremmo un risultato apparentemente casuale ma la sequenza creata non è casuale.
+  Dobbiamo tenere in considerazione anche l'ordine in cui questi numeri compaiono all'interno della sequenza.
+]
+
 == Generatore Mersenne Twister
 
 Il generatore Mersenne Twister è un generatore più recente, veloce e di alta qualità; permette di generare punti equidistribuiti in spazi
@@ -109,3 +119,56 @@ Ha un periodo molto lungo, $2^19937 - 1$.
 Utilizza i numeri primi di Mersenne, da cui il nome, e alcune costanti dell'algoritmo sono anch'esse numeri primi di Mersenne.
 
 Ha passato molti test statistici di casualità.
+
+#pagebreak()
+
+== Eventi multifattoriali
+
+Se prendiamo in considerazione il lancio simultaneo di un numero $n$ di dadi, e inidchiamo con $X$ la variabile aleatoria che indica il punteggio ottenuto.
+
+Se $n = 2$ non è difficile calcolare la probabilità, infatti la variabile $X$ assume valori tra $2, dots, 12$ è sufficiente considerare il rapporto tra i casi favorevoli ed il numero di possibili combinazioni del punteggio dei due dadi.
+
+$
+  mat(
+    (1,1), (1,2), (1,3), dots, (1,6);
+    (2,1), (2,2), (2,3), dots, (2,6);
+    dots.v, dots.v, dots.v, , dots.v;
+    (6,1), (6,2), (6,3), dots, (6,6);
+    delim: #none
+  )
+$
+
+Per numeri di $n$ molto grandi il calcolo diventa più complesso, da un punto di vista della probabilità il lancio di $n$ dadi è equivalente al lancio di un singolo dado lanciato $n$ volte.
+
+Nel caso di due dadi, il punteggio più probabile è 7, quello meno probabili sono 2 e 12.
+All'aumentare del numero dei dadi le frequenze tendono ad essere distribuite secondo una campana gaussiana.
+
+#figure(
+  image("img/lezione19/dadi_istogrammi.svg", width: 70%),
+  caption: [A sinistra, frequenze dei punteggi con 2 dadi. \ A destra frequenze con un maggior numero di dadi.],
+)
+
+#pagebreak()
+
+== Metodo Monte Carlo: stima di $pi$
+
+Supponendo di lanciare un numero $N$ di freccette ad un bersaglio formato da un quadrato di lato $L$ contenente una circonferenza.
+Assumiamo che le freccette vengano lanciate casualmente all'interno del quadrato e che quindi colpiscano il quadrato e che quindi
+colpiscano il quadrato in ogni posizione con uguale probabilità.
+
+#figure(image("img/lezione19/monte_carlo_pi.svg", width: 40%), caption: [L = 2 con 1000 lanci.])
+
+
+Dopo molti lanci la frazione di freccette che ha colpito la circonferenza sarà uguale al rapporto tra l'area della circonferenza e quella del quadrato.
+Quindi:
+
+$ frac(pi L^2, 4 L^2) = 1/4 pi approx N_c / N $
+
+- $N$, numero totale di freccette lanciate
+- $N_c$, numero di freccette cadute all'interno della circonferenza
+
+Potremmo usare il valore $4 N_c / N$ come approssimazione di $p$.
+
+Aumentando $N$, la stima di $pi$ migliora ma la convergenza non è veloce e nemmeno uniforme. La presenza di fluttuazioni è una caratteristica dei metodi Monte Carlo.
+
+#figure(image("img/lezione19/stima_pi.svg", width: 60%), caption: [Variazione della stima al variare del valore $N$.])
