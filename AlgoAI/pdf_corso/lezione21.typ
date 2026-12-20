@@ -527,3 +527,169 @@ Un problema da affrontare quando si usano gli operatori di mutazione è quanto d
 ]
 
 == Intelligenza di sciame (Swarm intelligence)
+
+Gli algoritmi che sfruttano il concetto di *intelligenza di sciame* sono algoritmi che si basano sul comportamento di *insetti o animali*, ad esempio le formiche, api o piccioni.
+
+Presentano due fasi:
+- *Esplorativa*: esplorano individualmente lo spazio di ricerca aumentando la loro conoscenza.
+- *Meccanismo di condivisione*: condividono la conoscenza acquisita con gli altri membri. Permette di far dirigere lo sciame verso posizioni migliori, nel nostro caso verso una soluzione con caratteristiche migliori.
+
+Un esempio di algoritmi di swarm intelligence abbiamo:
+
+- Ant Colony Optimization (ACO)
+- Particle Swarm Optimization (PSO)
+- Artificial Bee Colony (ABC)
+- Pigeon Insiperd Optimization (PIO)
+
+#pagebreak()
+
+== Ant Colony Optimization
+
+Algoritmi che usano le popolazioni di formiche per risolvere problemi di ottimizzazione in uno spazio di ricerca a grafo completo.
+
+Partendo da un grafo:
+- Ogni formica può muoversi lungo gli archi che connettono due nodi
+- Ad ogni arco è associato un livello di *feromone*
+- Il percorso fatto da una formica rappresenta una *soluzione*, valutata con una funzione di *fitness*
+- La bontà della soluzione fa aggiornare il feromone
+- Le successive formiche saranno attratte dagli archi con più feromone
+
+#figure(image("img/lezione21/grafo_formica.svg", width: 70%), caption: [Esempio ant colony Optimization.])
+
+=== ACO per feature selection
+
+Ogni feature viene rappresentata da un nodo del grafo. Ad ogni iterazione un insieme di formiche costruisce simultaneamente il proprio sottoinsieme di feature:
+- Una formica inizia con un nodo casuale
+- Per una formica al nodo $i$, il prossimo nodo è deciso dalla probabilità:
+
+$
+  p_(i,j) = cases(
+    (tau_(i,j)^alpha dot nu_(i,j)^beta) / (sum_(k in J_i) tau_(i,k)^alpha dot nu_(i,k)^beta) & "per" j in J_i,
+    0 & "altrimenti"
+  )
+$
+
+- $J_i$, insieme dei vicini di $i$ non ancora visitati
+- $tau_(i,j)&^alpha$ e $nu_(i, j)^beta$, sono rispettivamente il feromone e una informazione euristica associati all'arco $i dash j$ controllati dai parametri $alpha$ e $beta$
+
+- Questo procedimento si ripete finchè un criterio di terminazione non è soddisfatto.
+
+Un problema di ACO come feature selection è una convergenza prematura, si possono modificare le regole di aggiornamento del feromone e del valore euristico. Oppure un bilanciamento tra fase di exploration/exploitation
+
+Per ridurre la complessità si sfruttano le seguenti tecniche:
+
+- Livello di feromone e valore euristico assegnati a ciascun nodo
+- Si forza un ordine tra le feature
+- Raggruppando per similarità le feature
+
+Alte tecniche di aggioranmento dei parametri possono essere:
+
+- Valore feromone e valore euristico calcolati sulla percentuale di guadagno
+- Valore euristico come misura di similarità
+- Valore euristico calcolato attraverso la correlazione di Pearson
+
+=== ACO per feature selection con rappresentazione binaria
+
+Possiamo formulare la feature selection con ACO tramite un insieme di decisioni binarie. Ogni feature come sue sottonodi:
+- Sottonodo 0, feature non selezionata
+- Sottonodo 1, feature selezionata
+
+Quindi tra due feature abbiamo quattro archi.
+
+#figure(
+  image("img/lezione21/aco_fs_binario.svg", width: 70%),
+  caption: [ACO con rappresentazione binaria per feature selection.],
+)
+
+Riassumendo l'algoritmo ACO:
+
+Per la rappresentazione standard:
+
+- il feromone e i valori euristici sono definiti tra due feature
+- Nel mondo reale interazioni tra tre o più feature sono comuni
+- Multi-objective: sono poco studiati
+
+- Richiede un criterio di terminazione
+- Spazi di ricerca limitati
+
+Per rappresentazione binaria:
+
+- Non necessita di un criterio di terminazione
+- Grande spazio di ricerca avendo quattro archi che connettono coppie di feature
+
+
+== Particle Swarm Optimization (PSO)
+
+Originariamente è stato implementato per l'ottimizzazione numerica, utilizza uno sciame di particelle che si muovono simulando uno stormo di uccelli.
+Ogni particella rappresenta una possibile soluzone.
+
+#figure(
+  image("img/lezione21/superficie_particelle.svg", width: 70%),
+  caption: [Esempio di particle swarm optimization.],
+)
+
+Ogni particella si muove liberamente all'interno dello spazio di ricerca.
+Ad ogni iterazione, la posizione viene aggiornata utilizzando il concetto di *velocità* che considera:
+
+- $g_"best"$: la migliore soluzione globale
+- $p_"best"$: la migliore soluzione personale
+
+La topologia descrive il sottoinsieme di particelle prese in considerazione durante l'aggiornamento della posizione, per esempio totalmente connessa, kNN...
+
+Ad ogni iterazione la posizione viene aggiornata utilizzando al velocità:
+
+$ V = w V + phi_p r_p (p_(italic("best")) - x) + phi_g r_g (g_(italic("best")) - x) $
+
+Dove:
+
+- $w$, valore di inerzia
+- $V$, velocità attuale
+- $x$, posizione attuale
+- $phi_p$, coefficiente cognitivo
+- $phi_g$, coefficiente sociale
+- $r_p, r_g in U(0, 1)$
+
+PSO può essere utilizzato sia per feature selection che per ottimizzazioni multi-obiettivo.
+
+#pagebreak()
+
+== Artificial Bee Colony
+
+#exam([Artificial Bee Colony non è mai nelle domande d'esame.])
+
+Ha tre componenti principali:
+
+- *Risorse*: la cui qualità viene espressa da un valore (fitness)
+- *Api employed*: associate ad una risorsa
+- *Api unemployed*: in ricerca di risorse, possono essere:
+  - onlooker: usano informazioni dell'alveare
+  - scout: si muove randomicamente
+
+Abbiamo due comportamenti principali:
+
+- *Assunzione o recruitment* di una risorsa
+- *Abbandono* di una risorsa
+
+Come meccanismo di condivisione usano la *danza*.
+
+#figure(image("img/lezione21/abc_diagramma.svg", width: 90%), caption: [Schema Artificial Bee Colony.])
+
+ABC può essere utilizzato anche per feature selection.
+
+#pagebreak()
+
+=== Processo di selezione
+
+La selezione avviene con 4 processi di selezione:
+
+- Selezione (probabilistica) globale delle regioni più promettenti da parte delle onlooker :
+  $ p_i = (italic("fit")_i) / (sum_(n=1)^(italic("SN")) italic("fit")_i) $
+- Selezione (probabilistica) locale delle nuove risorse candidate nel vicinato di una risorsa:
+  $ V_(i j) = x_(i j) + phi_(i j) (x_(i j) - x_(k j)) $
+- Scelta greedy nella valutazione di quale risorsa usare (vecchia soluzione o nuova candidata);
+- Selezione randomica di una nuova risorsa fatta dalle scout:
+  $ x_i^j = x_(italic("min"))^j + U(0, 1) (x_(italic("max"))^j - x_(italic("min"))^j) $
+
+#separator()
+
+#exam([Perché si utilizza la randomicità negli algoritmi di intelligenza artificiale?])
