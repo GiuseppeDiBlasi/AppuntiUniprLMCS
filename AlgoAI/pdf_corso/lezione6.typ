@@ -492,9 +492,26 @@ Per ovviare si segue questa strategia:
     Questo ha effetti anche sul partizionamento, dato che dobbiamo ricalcolare $italic("SplitInfo")(S)$ e anche $italic("GainRatio")$.
 ]
 
-#exam[
-  Una possibile domanda aperta all'esame può essere quella di descrivere i metodi di partizionamento.
-]
+#exam(
+  answer: [I metodi di partizionamento sono tecniche di *clustering*, quindi di apprendimento non supervisionato. I principali sono:
+
+    - _k-means_
+    - _k-medoids_
+
+    L'obiettivo è dividere $n$ dati in $k$ gruppi.
+
+    Esistono anche altri tipi di clustering, che non sono di partizionamento:
+
+    - _DBSCAN_: basato sulla densità, non richiede di fissare $k$ e individua anche gli outlier.
+    - _Chameleon_: gerarchico, unisce i gruppi in base alla loro interconnessione e vicinanza.
+
+    Un metodo di partizionamento è un buon metodo se riesce a trovare anche pattern nascosti all'interno dei dati. Un problema di questi metodi è stabilire quanti cluster ci siano realmente nell'insieme di dati che stiamo studiando.
+
+    Prima di applicare un metodo di partizionamento conviene fare _outlier detection_, perché alcuni algoritmi sono sensibili agli outlier, che possono distorcere il risultato.  ],
+  [
+    Una possibile domanda aperta all'esame può essere quella di descrivere i metodi di partizionamento.
+  ],
+)
 
 
 // ================= DATI E FUNZIONI =================

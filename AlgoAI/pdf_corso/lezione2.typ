@@ -105,11 +105,19 @@ Il problema che Fisher voleva studiare e verificare era:
 - Son necessarie le 4 misure scelte?
 - Le 4 misure scelte, erano *indipendenti* tra loro? Una determinata misura di una implica una determianta dimensione per un'altra?
 
-#exam[
-  Una possibile domanda aperta all'esame può essere:
+#exam(
+  answer: [Il dataset di Fisher (_Iris_) è molto piccolo: ha solo 150 record, 50 per ciascuna delle 3 specie, e 4 feature. I dataset moderni hanno spesso molti più record e feature.
 
-  Perché  non possiamo considerare più attuale il dataset utilizzato da Fisher per la sua classificazione?
-]
+    Una delle classi (_Iris setosa_) è linearmente separabile dalle altre due, che invece si sovrappongono in parte. Questo rende il dataset piuttosto semplice da analizzare.
+
+    Inoltre 150 record difficilmente rappresentano tutta la variabilità delle tre specie di Iris.
+
+    Infine è un dataset molto 'pulito', con poco rumore, classi bilanciate e nessun valore mancante, a differenza di molti dati reali.  ],
+  [
+
+    Perché  non possiamo considerare più attuale il dataset Iris utilizzato da Fisher per la sua classificazione?
+  ],
+)
 
 Esistono modelli descrittivi e predittivi, per esempio quelli predittivi sono usati per prevedere le orbite dei pianeti nello spazio. Gli alberi di decisione sono un tipo di modello descrittivo.
 

@@ -450,5 +450,200 @@ Avere una convinzione probabilistica sull'azione di un agente non significa che 
     #figure(image("img/lezione22/expctiMAX_pacman.svg", width: 70%))
   ],
 )
+
 #pagebreak()
+
 == Algoritmo $"MAX"^N$
+
+Per poter funzionare l'algoritmo $"MAX"^N$ parte da queste assunzioni:
+
+- I giocatori giocano a turni
+- Ogni giocatore mira a massimizzare il proprio utile
+- Ogni giocatore è indifferente dall'utile degli avversari
+
+#definition(name: [Algoritmo $"MAX"^N$])[
+
+  La funzione di valutazione consiste nel restituire una $n$-tupla di valori di utilità attesa, uno per ogni giocatore allo stato di gioco $s$.
+
+  $ chevron.l U(p_1, s), U(p_2, s), dots U(p_n, s) chevron.r $
+
+  È un algoritmo di ricerca in profondità come minimax, l'obiettivo è far risalire la $n$-tupla che massimizza $U(p_n)$ quando gioca $p_n$
+
+]
+
+#note[
+  L'algoritmo minimax è un caso speciale di $"MAX"^N$ in cui, $N = 2$ e la funzione di valutazione restituisce la tupla  $chevron.l x, -x chevron.r$.
+]
+
+== Algoritmo Paranoid
+
+Nel caso in cui avessimo più avversari possiamo usare l'algoritmo Paranoid, dove tutti gli altri $n$ avversari vengono considerati come un  unico avversario contro di noi, abbiamo sempre l'obiettivo di massimizzare mentre gli avversari quello di minimizzare il nostro utile.
+
+- Permette di rimuovere l'assuzione di non-accordo tra i giocatori
+- Ha tempi d'esecuzione minori
+- Può essere utilizzato meglio con Alfa-beta prunining
+- $"MAX"^N$ garantisce che l'obiettivo $#ib_max$ ottenga il massimo punteggio, in Paranoid non abbiamo questa certezza.
+- Il branching factor rimane un problema
+
+
+#separator()
+
+Il vero obiettivo è cercare di competere con l'uomo ad armi pari; l'essere umano non usa la ricerca come metodo principale, ma parte da un obiettivo generico *GOAL* per poi costruire dei *sottogoal* e tramite una pianificazione di azioni di risolvere questi sottogoal per raggiungere il *GOAL* desiderato.
+
+L'essere umano ha anche capacità istintive di escludere scelte inutili, andando a ridurre enormente il branching factor.
+
+#figure(
+  image("img/lezione22/schema_motore_gioco.svg", width: 70%),
+  caption: [Esempio di giocatore di scacchi artificiale.],
+)
+
+== Apprendimento per rinforzo
+
+L'*apprendimento per rinforzo*, o reinforcement learning RL, è una tecnica di apprendimento automatico che punta a realizzare *agenti autonomi* in grado di compiere azioni per il conseguimento di determinati obiettivi tramite l'interazione con l'*ambiente* in cui sono immersi.
+
+L'ambiente fornisce *ricompense* e un nuovo stato basato sulle azioni dell'agente.
+
+Non insegniamo direttamente all'agente come comportarsi ma riceve ricompense positive o negative in base alle azioni che compie.
+
+Ci sono due  *paradigmi* principali:
+
+- *Model free*: imparare una funzione a valori o una politica dettata dall'esperienza
+- *Model based*: impara un modello dall'esperienza per poi usarlo per pianificazione e recitazione
+
+#figure(image("img/lezione22/ciclo_rl.svg", width: 70%), caption: [Ciclo apprendimento per rinforzo.])
+
+=== Model learning
+
+#definition(name: "Markov Decision Process")[
+  Per modello si intende un *Markov Decision Process (MDP)* $chevron.l S, A, R, T, gamma chevron.r$ parametrizzato secondo $nu$.
+
+  Si assume che lo spazio degli stati $S$ e lo spazio delle azioni $A$ sono conosciuti.
+
+  Inoltre si assume che ci sia un'indipendenza condizionale tra le transizioni e le ricompense:
+
+  $ P[s_(t + 1), r_(t + 1) | s_t, a_t] = P[S_(t + 1) | s_t, a_t] dot P[R_(t + 1) s_t, a_t] $
+
+]
+
+
+
+L'apprendimento del modello è un processo di apprendimento supervisionato che consiste nell'apprendere:
+
+- La *funzione di ricompensa* $R(. |s, a)$ tramite regressione
+- La *distribuzione di transizione* $P(. |s, a)$ come un problema di stima della densità (funzione di probabilità)
+
+Si sceglie una famiglia di *modelli parametrizzati*, questi possono includere modelli di ricerca tabellare, aspettativa lineare, guassiana lineare, processo gaussiano, rete di credenze profonde etc...
+
+Successivamente si sceglie una *funzione di perdita, loss* appropriata, ad esempio: errore quadratico medio, divergenza KL; in modo da ottimizzare la scelta dei parametri del modello che minimizzino tale perdita.
+
+== Ricerca basata su simulazione
+
+Dato un modello approssimato o esatto del mondo, i metodi di ricerca basati su simulazione cercano di identificare l'*azione migliore* da intraprendere in base alla simulazione in avanti.
+Viene costruito un albero di ricerca con lo stato corrente come radice e gli altri nodi vengono generati utilizzando il modello acquisito.
+
+Questi metodi possono dare grandi risparmi in quanto non è necessario risolvere tutto il MDP ma solo un MDP *subottimale* a partire dallo stato corrente.
+
+Dopo aver acquisito l'esperienza simulata, si può utilizzare un approccio method-free come ad esempio i *Metodi Montecarlo (MC)*.
+
+Nello specifico dato un modello $M$ ed una politica di simulazione $pi$, in un algoritmo di ricerca MC per ogni *azione* $a in A$ simuliamo $K$ episodi seguendo la politica $pi$.
+
+$Q(s_t, a)$ è il valore calcolato come la *media delle ricompense* di tale simulazione. Quindi viene scelta l'azione che massimizza $Q(s_t, a)$.
+
+#pagebreak()
+
+== Montecarlo Tree search
+
+È una famiglia di algoritmi basata su due principi:
+
+- Il vero valore di uno stato può essere stimato usando una media dei valori di una simulazione random.
+
+- Tali valori pososno essere utilizzati per *migliorare iterativamente* le politiche di scelta in una strategia *best-first* permettendoci di concentrarci su regioni dello spazio di ricerca a rendimento migliore.
+
+In ogni nodo vengono memorizzate le statistiche:
+
+- Conteggio della variazione totale $N(s)$
+- Uno specifico conteggio per ogni coppia $N(s, a)$
+- I valori stimati dal monteacarlo $Q(s, a)$
+
+#separator()
+
+Si costruisce progressivamente un albero di ricerca *parziale* utilizzando il nodo corrente come radice di un nuovo sottoalbero.
+
+Ogni iterazione è divisa in 4 fasi:
+
+- *Selezione*: a partire dal nodo corrente, si selezionano ricorsivamente i suoi figli fino ad un nodo foglia non terminale
+- *Espansione*: il nodo foglia non terminale è aggiunto all'albero di ricerca
+- *Simulazione*: vengono lanciate delle simulazioni da tale nodo per produrre una stima degli esiti (outcomes)
+- *Retropropagazione*: i valori ottenuti dalla simulazione sono retropagati nel percorso dalla foglia selezionata alla radice dell'albero aggiornando le statistiche dei nodi su tale percorso
+
+#separator()
+
+#grid(
+  columns: 2,
+  column-gutter: 2em,
+  [
+    *Algorithm 1* General MCTS algorithm
+
+    + *function* MCTS($s_0$)
+    + #h(2em) Create root node $v_0$ corresponding to $s_0$
+    + #h(2em) *while* within computational budget *do*
+    + #h(4em) $v_k <- italic("TreePolicy")(v_0)$
+    + #h(4em) $Delta <- italic("Simulation")(v_k)$
+    + #h(4em) $italic("Backprop")(v_k, Delta)$
+
+    #h(3em) *return* $arg max_a Q(s_0, a)$
+  ],
+  [
+    *Algorithm 2* Greedy Tree policy
+
+    + *function* TreePolicy($v$)
+    + #h(2em) $v_"next" <- v$
+    + #h(2em) *if* $|italic("Children")(v_"next")| != 0$ *then*
+    + #h(4em) $a <- arg max_(a in A) Q(v, a)$
+    + #h(4em) $v_"next" <- italic("nextState")(v, a)$
+    + #h(4em) $v_"next" <- italic("TreePolicy")(v_"next")$
+
+    #h(3em) *return* $v_"next"$
+  ],
+)
+
+#separator()
+
+Le varianti dell'algoritmo modificano due politiche principali per migliorare l'utilizzo della memoria, per una potatura migliore o per avere statistiche più complesse:
+
+- *tree policy*: per scegliere le azioni da poter applicare in ogni nodo e quindi le loro statistiche
+
+- *Roll out policy*: per come eseguire le simulazioni dei nodi foglia
+
+=== Vantaggi Montecarlo tree search
+
+- La strutura dell'albero è altamente parallelizzabile
+
+- Si ha una valutazione dinamica degli stati, risolvendo il problema dello stato corrente in avanti
+
+- Spesso non abbiamo bisogno di conoscenza specifica del dominio, è utilizzabile come una *black-box* in quanto ha solo bisogno di campioni per raccogliere le statistiche
+
+- Combina efficientemente *planning* e *sampling* per eliminare il problema della curse of dimensionality
+
+=== Upper confidence tree search
+
+La politica greedy può portare a scelte molto *subottimali* che portano l'algoritmo a evitare *azioni* con un solo o pochi non significativi risultati negativi.
+
+Questo è dovuto all'*incertezza* circa il valore o probabilità reale di tali azioni negative.
+
+Per risolvere questo problema si applica il principio di *ottimalità sotto incertezza* al MCTS usando UCB (limite superiore di confidenza).
+Invece di selezionare l'azione in modo greedy, si seleziona l'azione che massimizza il *limite superiore di confidenza* il cui valore è dato da:
+
+$ Q(S, a) + sqrt(frac(2 log dot N(s), N(s, a))) $
+
+=== AlphaGO
+
+AlphaGO è un sistema che combina reti neurali e MCTS, che utilizza UCB e memorizza le probabilità di vittoria di entrambi i giocatori in ogni nodo partendo dalle statistiche delle partite perse e partite vinte.
+
+#figure(image("img/lezione22/alphaGO_UCB.svg", width: 70%), caption: [Esempio di AlphaGO con UCB.])
+
+#exam(
+  answer: [Perché anche gli esseri umani, a volte, prendono decisioni stocastiche e non deterministiche. Viene utilizzata anche per rendere più 'credibile' una simulazione di un ambiente reale.
+    Se creassimo un agente per giocare ad un gioco da tavolo, se facesse sempre le stesse scelte non sarebbe un avversario credibile. Quindi la randomicità ci permette di modellare anche l'imprevedibilità che un giocatore umano manifesta durante una partita.],
+  [Perché si usa la randomicità nel campo dell'intelligenza aritificiale?],
+)

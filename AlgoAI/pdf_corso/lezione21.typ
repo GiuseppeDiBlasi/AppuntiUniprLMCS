@@ -15,7 +15,6 @@ Abbiamo anche esseri viventi che sono estremamente semplici ma che in insieme ri
 
 Molti di questi modelli sono *stocastici* e danno luogo ad algoritmi *randomizzati*.
 
-#exam([Perché si applica la 'casualità' negli algoritmi di intelligenza artificiale?])
 
 Questo tipo di algoritmi sono molto utilizzati e studiati sia dal punto di vista teorico che pratico, usando una rappresentazione *binaria* potremmo applicare questi algoritmi a qualsiasi problema di ottimizzazione.
 
@@ -692,4 +691,19 @@ La selezione avviene con 4 processi di selezione:
 
 #separator()
 
-#exam([Perché si utilizza la randomicità negli algoritmi di intelligenza artificiale?])
+#exam(
+  answer: [
+    La casualità permette di modellare comportamenti quasi umani, per esempio se l'algoritmo giocando a carte o a tris facesse sempre le stesse mosse sarebbe piuttosto prevedibile, mentre un essere umano a ogni partita può cambiare strategia.
+
+    Permette di uscire da ottimi locali nel caso degli algoritmi di ricerca, allontanandosi con una quantità scelta randomicamente dall'ottimo locale.
+
+    Si usa anche nell'addestramento delle reti, pesi iniziali casuali alla rete permettono ai neuroni di evitare di imparare la stessa cosa.
+
+    Negli algoritmi MCTS (Montecarlo Tree Search) permettono di stimare quanto sia buono un possibile stato senza doverlo per forza esplorare.
+
+    Questo comporta che i risultati possano variare da un esecuzione all'altra, quindi conviene fissare il seed del generatore casuale.
+
+    Infine, ci sono algoritmi che si basano su fenomeni naturali dove la 'casualità' ricopre un ruolo fondamentale: algoritmi  genetici, simulated annealing.
+  ],
+  [Perché si utilizza la randomicità negli algoritmi di intelligenza artificiale?],
+)
