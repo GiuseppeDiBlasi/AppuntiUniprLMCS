@@ -81,7 +81,7 @@ Se dovessimo prendere un considerazione un genoma $G in Gamma^*$, che possiamo v
 #definition(name: "Fattori/Dizionario")[
   Prende il nome di dizionario e viene definito come:
 
-  $D(G) = {G[i, j] : 1 <= i <= j <= |G|}$
+  $ D(G) = {G[i, j] : 1 <= i <= j <= |G|} $
 
   - $D(G)$ si dice dizionario di $G$.
 ]
@@ -91,15 +91,14 @@ Possiamo definire anche l'insieme delle posizioni.
 #definition(name: "Occorrenze")[
   Data una parola $alpha in D(G)$, l'insieme delle posizioni in cui $alpha$ occorre in $G$ è dato da:
 
-  #align(center)[
-    $"pos"_G (alpha) = {i: G[i, j] = alpha}$
-  ]
+
+  $ "pos"_G (alpha) = {i: G[i, j] = alpha} $
+
 
   Invece per il numero di occorrenze ci serve la molteplicità di $alpha$ in $G$.
 
-  #align(center)[
-    $"mult"_G (alpha) = |"pos"_G (alpha)|$
-  ]
+  $ "mult"_G (alpha) = |"pos"_G (alpha)| $
+
 
   Possiamo anche definire:
   - *hapax*, una parola che occorre una sola volta, $alpha: "mult"_G(alpha) = 1$
@@ -114,7 +113,7 @@ Possiamo definire anche l'insieme delle posizioni.
 
   Possiamo definirlo come:
 
-  $D_k (G) = {alpha in D(G) : |alpha| = k}$
+  $ D_k (G) = {alpha in D(G) : |alpha| = k} $
 ]
 
 Passiamo ora a formalizzare le distrubuzioni.
