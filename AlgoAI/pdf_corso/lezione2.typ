@@ -55,7 +55,7 @@ Diamo ora una definizione di *classificazione*.
 #definition(name: "Classificazione")[
   Sia data una collezione di dati, possiamo definirma come l'insieme $P$ di _M_-uple del tipo:
 
-  $m_i = (x_(1i), ... , x_("Mi")) in D_1 times ... times D_M$
+  $ m_i = (x_(1i), ... , x_("Mi")) in D_1 times ... times D_M $
 
   - $x_("ji")$, indichiamo la feature.
   - $D_j$, indichiamo il dominio di valori per la feature.
@@ -67,7 +67,7 @@ Diamo ora una definizione di *classificazione*.
 #definition(name: "Algoritmo di classificazione")[
   Un *algoritmo di classificazione* è una funzione computabile $f : P -> L$:
 
-  $f(m in P) = f(x_1, ... , x_m) in L$
+  $ f(m in P) = f(x_1, ... , x_m) in L $
 
   Il nostro obiettivo è capire la forma di questa funzione e di conseguenza quali sono i parametri che la definiscono.
 ]
