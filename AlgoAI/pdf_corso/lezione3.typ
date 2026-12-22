@@ -12,13 +12,13 @@ Usiamo delle euristiche per aiutarci nel trovare la soluzione ottimale.
 
 Un evento che è raramente probabile, ci fornisce un'elevata quantità di informazioni.
 
-varianza: quanto mi discosto dalla media, in media. attenzione che la varianza è un termine assoluto, evitiamo indici che dipendono dalle grandezze che misuriamo.
+*Varianza*: quanto mi discosto dalla media, in media. attenzione che la varianza è un termine assoluto, evitiamo indici che dipendono dalle grandezze che misuriamo.
 Vogliamo indici statistici che ci diano risultati tra $[0;1]$, perché risultano facilmente interpretabili per noi esseri umani.
 
 Iniziamo con qualche definizione.
 
 #definition(name: "Variabili e distribuzioni")[
-  Data una *variabile* $X$, indichiamo con $hat(X)$ il suo intervallo di variabilità, ovvero l'insieme dei vlaori che $X$ può assumere.
+  Data una *variabile* $X$, indichiamo con $hat(X)$ il suo intervallo di variabilità, ovvero l'insieme dei valori che $X$ può assumere.
 
   Una distribuzione discreta di $n$ occorrenze e $k$ oggetti ci informa su come le $n$ occorrenze si distribuiscano sui $k$ oggetti designati.
 
@@ -39,8 +39,8 @@ Ad un possibile evento possiamo associare anche una quantità di informazione:
   Una sorgente informativa è la coppia $(X, p)$, dove $X$ è  una variabile che assume valori in un determinato insieme  e $p$ è una funzione di probabilità che assegna a tutti i suoi possibili valori una determinata probabilità.
 ]
 
-Ricordiamo che la probabilità esprime un concetto *a priori*, per esempio ogni faccia di un dado a 6 facce ha 1/6 di probabilità di uscire in un lancio, ammesso che il dado non sia truccato.
-Mentre la frequenza esprime concetti *a posteriori*, ovvero osserviamo i lanci del dado e vediamo se i risultati rispettano la probabilità teorica.
+Ricordiamo che la *probabilità* esprime un concetto *a priori*, per esempio ogni faccia di un dado a 6 facce ha 1/6 di probabilità di uscire in un lancio, ammesso che il dado non sia truccato.
+Mentre la *frequenza* esprime concetti *a posteriori*, ovvero osserviamo i lanci del dado e vediamo se i risultati rispettano la probabilità teorica.
 
 Un indice statistico che può tornarci utile è l'entropia, definita nel modo seguente:
 
