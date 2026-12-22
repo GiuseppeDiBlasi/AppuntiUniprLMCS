@@ -2,7 +2,7 @@
 
 = Lezione 4 del 2 ottobre 2026
 
-In questa lezioen si prosegue con richiami di probabilità e statistica.
+In questa lezione si prosegue con richiami di probabilità e statistica.
 
 Abbiamo sempre parlato di sample e di popolazioni, i sample possiamo vederli come dei vettori definiti all'interno di uno spazio vettoriale su cui calcoliamo la distanza tra sample.
 Altre reti neurali, per esempio le CNN o gli LLM, lavorano su tensori, cioè array multidimensionali che generalizzano il vettore a più indici (ad esempio un'immagine ha rango 3: altezza, larghezza, canali).
