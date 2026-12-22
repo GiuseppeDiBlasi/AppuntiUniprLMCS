@@ -135,6 +135,6 @@ Passiamo ora a formalizzare le distrubuzioni.
   Da una distribuzione di molteplicità, possiamo otterne una di frequenza, trasformiamo le molteplicità in frequenze (gli elemnti di $B$).
 ]
 
-#definition(name: "Distribuzione di prboabilità")[
+#definition(name: "Distribuzione di probabilità")[
   Uan distribuzione di frequenza è detta di probabilità se gli elementi del suo codominio rappresentano delle probabilità.
 ]
