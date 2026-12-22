@@ -94,7 +94,6 @@ Possiamo definire anche l'insieme delle posizioni.
 
   $ "pos"_G (alpha) = {i: G[i, j] = alpha} $
 
-
   Invece per il numero di occorrenze ci serve la molteplicità di $alpha$ in $G$.
 
   $ "mult"_G (alpha) = |"pos"_G (alpha)| $
@@ -129,7 +128,8 @@ Passiamo ora a formalizzare le distrubuzioni.
 ]
 
 #definition(name: "Distribuzione di frequenza")[
-  Una distribuzione si dice di frequenza se il suo codominio è l'insieme dei numeri reali $RR$ e se $sum_(x in A) Phi(A) = 1$
+  Una distribuzione si dice di frequenza se il suo codominio è l'insieme dei numeri reali $RR$ e se :
+  $ sum_(x in A) Phi(A) = 1 $
 
   Da una distribuzione di molteplicità, possiamo otterne una di frequenza, trasformiamo le molteplicità in frequenze (gli elemnti di $B$).
 ]
