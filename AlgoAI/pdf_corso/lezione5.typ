@@ -300,7 +300,7 @@ Ha come obiettivo pricipale di testare le capacità del modello di prevedere nuo
 
 Ci aiuta anche a valutare eventuali problemi di *overfitting* o di *selection bias*.
 
-Il selection bias avviene quando il dataset che prendiamo in considerazione è viziata da fattori non ogettivi, per esempio se chi crea un dataset vuole fare in modo di discriminare una determinata classe da classificare può farlo manipolando i dati.
+Il selection bias avviene quando il dataset che prendiamo in considerazione è viziata da fattori non oggettivi, per esempio se chi crea un dataset vuole fare in modo di discriminare una determinata classe da classificare può farlo manipolando i dati.
 
 La *cross-validation* si suddivide in:
 - *Esaustiva*: addestra e verifica il modello su tutti i possibili modi di dividere il dataset in training set e test set.
