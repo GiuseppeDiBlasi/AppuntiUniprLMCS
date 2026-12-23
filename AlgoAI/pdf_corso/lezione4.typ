@@ -26,7 +26,7 @@ Parleremo di *momenti* di origine $m$ e ordine $k$ di una variabile casuale $X$ 
   Il secondo momento centrale, chiamato anche varianza, misura la dispersione dei valori della variabile attorno alla media: è il valore atteso del quadrato degli scarti da $mu$.
 
   #align(center)[
-    $"var"(X) = E[ (x - mu )^2] = sum_i p_i(x_i - mu)^2$
+    $"var"(X) = E[ (x - mu )^2] = sum_i p_i (x_i - mu)^2$
   ]
 
   - $mu$ è la media.
