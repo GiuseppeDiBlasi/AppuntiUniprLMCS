@@ -164,7 +164,7 @@ Definiamo formalmente *precision* e *recall*:
   Definiamo, invece, come *recall* la frazione di elementi classificati come classe $A$ tra tutti gli elementi rilevanti.
 
   #align(center)[
-    _Recall_ $= frac("TP", + "TP" + "FN")$
+    _Recall_ $= frac("TP", "TP" + "FN")$
   ]
 
   #align(center)[
