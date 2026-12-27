@@ -43,7 +43,7 @@ Possiamo anche definire l'indice di Gini nel caso in cui $S$ sia suddiviso in du
 
   $ italic("gini")_("split") (S, a) = sum_(i = 1)^m frac(N_i, N) italic("gini")(S_i) $
 
-  L'attributo con il minor valore è selezionato coem attributo dello split.
+  L'attributo con il minor valore è selezionato come attributo dello split.
 
 ]
 
@@ -229,7 +229,7 @@ Per il *post-pruning* l'algoritmo più usato è l'algoritmo C4.5:
 ]
 
 
-Dobbiamo anche stabilere con quale criterio scartare rami dell'albero, altrimenti alcuni casi verranno classificati erroneamente. Una soluzione è quella di specificare una classe di distribuzione, per ogni classe presente nel training set, e la probabilità che un caso appartenga a quella classe.
+Dobbiamo anche stabilire con quale criterio scartare rami dell'albero, altrimenti alcuni casi verranno classificati erroneamente. Una soluzione è quella di specificare una classe di distribuzione, per ogni classe presente nel training set, e la probabilità che un caso appartenga a quella classe.
 Questo ci permette di, commettere leggermente più errori in generale, ma possiamo generalizzare meglio il nostro modello.
 
 Con l'algoritmo C4.5, quando l'errore medio di un sottoalbero, dopo aver potato uno specifico nodo interno, è minore di quello che riserva il test stesso, il nodo corrispondente al test viene potato insieme a tutto il suo sottoalbero.
@@ -342,7 +342,7 @@ Per $n_"tree"$ volte ripetiamo la procedura:
 #definition(name: "Algoritmo random forest")[
   + Scegliere un sottoinsieme di boostrap $S$ dai dati di training.
 
-  + Addestrare un albero di decisione su $S$ con _minsplit_ = 1, in cui ad ogni split solo $m_"try"$ preditorri sono scelti casualmente coem candidati per lo split tra tutte le feature.
+  + Addestrare un albero di decisione su $S$ con _minsplit_ = 1, in cui ad ogni split solo $m_"try"$ preditorri sono scelti casualmente come candidati per lo split tra tutte le feature.
 
   + Non potare l'albero.
 
@@ -414,7 +414,7 @@ Procedimento:
 === Boosting: Adaboost
 
 #definition(name: "Adaboost")[
-  Prendiamo in considerazione un insieme $D$ di $d$ tuple etichettate, $(X_1, y_1), dots, (X, y_d)$, dove $X_i$ è l'$i$-esima tupla e $y_i$ è l'etichetta ad essa assegnata.
+  Prendiamo in considerazione un insieme $D$ di $d$ tuple etichettate, $(X_1, y_1), dots, (X_d, y_d)$, dove $X_i$ è l'$i$-esima tupla e $y_i$ è l'etichetta ad essa assegnata.
 
   Settiamo inizialmente tutti i pesi allo stesso valore di $1/d$.
 

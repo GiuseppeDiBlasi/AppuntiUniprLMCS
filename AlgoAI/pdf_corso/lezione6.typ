@@ -50,7 +50,7 @@ Per migliorare le prestazioni di K-NN con dataset sbilanciati si può utilizzare
   #figure(image("img/lezione6/knn_weighted.svg", width: 60%), caption: [K-NN pesato.])
 ]
 
-Nei dataset sbilanciati si può pensare di pesare anche l'apporto di ogni vicino con l'inverso del numero totale di punti presenti nel dataset ed aventi al stessa classe del vicino in questione.
+Nei dataset sbilanciati si può pensare di pesare anche l'apporto di ogni vicino con l'inverso del numero totale di punti presenti nel dataset ed aventi la stessa classe del vicino in questione.
 
 
 === Alberi di decisione (Eager)
@@ -71,7 +71,7 @@ Vediamo come costruire un albero di decisione:
 Partiamo da un nodo radice che racchiude la totalità dei dati di addestramento e si segue l'algoritmo:
 
 + Se tutti i dati di training che sono all'interno di un nodo $t$ assumono lo stesso valore sull'attributo classificatore, creare un nodo foglia contenente tutti i dati.
-+ Altrimenti, mediante una misura di goodness effettuare una partizione $S$ degli elementi rappresentati dal nodo
++ Altrimenti, mediante una misura di goodness effettuare una partizione $S$ degli elementi rappresentati dal nodo.
 + Si sceglie la partizione $S^*$ che ad esempio massimizza la misura di goodness.
 + Si creano tanti figli del nodo $t$ quante sono le classi presenti in $S^*$.
 + Un nodo figlio è detto puro se tutti i suoi elementi assumono lo stesso valore sull'attributo classificatore.
@@ -80,7 +80,7 @@ Partiamo da un nodo radice che racchiude la totalità dei dati di addestramento 
 Il nostro obiettivo è trovare l'albero più semplice a parità di prestazioni, ottenendo un albero più compatto possibile.
 
 Teniamo in considerazione che la ricerca dell'albero migliore è un problema *NP-Hard*.
-Per trovare una soluzione che si avvicini il più possiible a quella ottimale si usano delle euristiche.
+Per trovare una soluzione che si avvicini il più possibile a quella ottimale si usano delle euristiche.
 Questo algoritmo per trovare una soluzione accettabile è di tipo greedy e non ci garantisce che la soluzione sia ottimale, il punto principale è scegliere l'attributo su cui biforcare in modo da:
 - Dividere in insiemi che sono il più possibile puri.
 - Porti più rapidamente a dei nodi foglia.
