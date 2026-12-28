@@ -103,6 +103,42 @@ Ci sono diversi criteri che vengono usati spesso per stabilire la presenza di un
 
 === Partizionamento <mth-part>
 
+#exam(
+  answer: [I metodi di partizionamento, @mth-part, sono tecniche di *clustering*, quindi di apprendimento non supervisionato. Si dividono in *ottimali* ed *euristici*:
+    - *ottimali*: riescono ad enumerare esaustivamente tutte le partizioni possibili.
+
+    - *euristici*: 
+      - _k-means_ : ogni cluster è rappresentato dal suo baricentro.@k-means
+      - _k-medoids_ : ogni cluster è rappresentato dal suo oggetto più centrale, detto *medoide*. @k-med
+      - _Expectation-Maximization_. @expect-max
+
+
+
+    L'obiettivo è dividere $n$ dati in $k$ gruppi.
+
+    *_k-means_* è un metodo computazionalmente semplice e anche facile da implementare, l'obiettivo è minimizzare la distanza dai centroidi. Non è robusto agli outlier, spesso termina in ottimi locali e non è direttamente applicabile a dati categoriali. Non è in grado di trovare cluster di forma *NON* convessa.
+    Un problema di k-means è capire quanti cluster _k_ bisogna creare.
+
+    *_k-medoids_*: cerca di risolvere il problema di _k-means_ prendendo come riferimento l'oggetto più centrale al cluster, chiamato medoide.
+
+
+    Un metodo di partizionamento è un buon metodo se riesce a trovare anche pattern nascosti all'interno dei dati. Un problema di questi metodi è stabilire quanti cluster ci siano realmente nell'insieme di dati che stiamo studiando.
+    Prima di applicare un metodo di partizionamento conviene fare _outlier detection_, perché alcuni algoritmi sono sensibili agli outlier, che possono distorcere il risultato.  
+
+    *_k-means_* è molto sensibile agli outlier perché lavora con la media e valori estremi possono influenzarla di molto, mentre *_k-medoids_* è più robusto perché il medoide è un oggetto del cluster.
+
+    Esistono anche altri tipi di clustering, che non sono di partizionamento:
+
+    - _DBSCAN_: basato sulla densità, non richiede di fissare $k$ e individua anche gli outlier.
+    - _Chameleon_: gerarchico, unisce i gruppi in base alla loro interconnessione e vicinanza.
+
+    ],
+
+  [
+    Una possibile domanda aperta all'esame può essere quella di descrivere i metodi di partizionamento.
+  ],
+)
+
 Hanno come obiettivo quello di costruire una partizione di un dataset D di $n$ oggetti in un insieme di $k$ cluster.
 Per il partizionamento abbiamo metodi *ottimali* ed *euristici*.
 
