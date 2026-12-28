@@ -86,7 +86,7 @@ I cluster basati su partizionamento cercano cluster di forma ipersferica.
 
 Abbiamo anche due tipoligie di clustering:
 - *Clustering hard*: ogni punto dello spazio è assegnato *esclusivamente* ad un solo cluster.
-- *Clustering soft, o fuzzy*: i punti appartengono a diveri cluster con un certo grado di appartenenza, per esempio con valori tra 0 e 1.
+- *Clustering soft, o fuzzy*: i punti appartengono a diversi cluster con un certo grado di appartenenza, per esempio con valori tra 0 e 1.
 
 === Criteri di clustering
 
@@ -95,13 +95,13 @@ I criteri e algoritmi di clustering sono due cose ben distinte:
 - *algoritmi*: dato un criterio di clustering, forniscono una procedura algoritmica per determinare soluzioni che lo ottimizzino.
 
 Un problema con i metodi di clustering è stabilire come determinare se un insieme di punti formano un cluster.
-Questo risulta difficile poiché i cretire secondo cui dei punti formano un cluster è totalmente soggettivo.
+Questo risulta difficile poiché i criteri secondo cui dei punti formano un cluster è totalmente soggettivo.
 
 Ci sono diversi criteri che vengono usati spesso per stabilire la presenza di un cluster.
 - I punti all'interno dello stesso cluster devono essere tra loro più simili rispetto a punti che appartengono a cluster diversi.
 - I cluster sono costituiti da nuvole di punti ad elevata densità separate da zone con una bassa densità di punti.
 
-=== Partizionamento
+=== Partizionamento <mth-part>
 
 Hanno come obiettivo quello di costruire una partizione di un dataset D di $n$ oggetti in un insieme di $k$ cluster.
 Per il partizionamento abbiamo metodi *ottimali* ed *euristici*.
@@ -109,7 +109,7 @@ Per il partizionamento abbiamo metodi *ottimali* ed *euristici*.
 - *Ottimali*: enumerano esaustivamente tutte le possibili partizioni.
 - *Euristici*:
   - k-means: ogni cluster è rappresentato dal suo baricentro.
-  - k-medoids: ogni cluster è rappresentato da un punto più centrale degli oggetti del cluster.
+  - k-medoids: ogni cluster è rappresentato dal suo oggetto più centrale.
 
 ==== Minimizzazione delle distanze tra centroidi, (inter-classe)
 
@@ -140,7 +140,7 @@ $ J_e = sum_(i = 1,dots,k) n_i dot hat(s)_i quad "con" hat(s)_i = 1/n_i sum_(x i
   caption: [Usando un criterio inter-classe si favorirebbe la formazione dei cluster tratteggiati, mentre con un metodo intra-classe si favorirebbe quello dei colori rossi e blu.],
 )
 
-=== K-means
+=== K-means <k-means>
 
 K-means è un metodo computazionalmente molto semplice ed è anche semplice da implementare per questo è spesso la prima scelta per risolvere problemi di clustering.
 

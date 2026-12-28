@@ -8,7 +8,7 @@
 Riprendiamo con gli algoritmi di clustering. Abbiamo visto nella scorsa lezione k-means, un algoritmo semplice e intuitivo da implementare.
 Non è stabile rispetto agli outlier, dato che k-means lavora sulla media dei cluster, gli outlier vanno a spostare i centroidi.
 
-== K-medoids, tecniche PAM e CLARA
+== K-medoids, tecniche PAM e CLARA <k-med>
 
 K-medoids cerca di risolvere il problema degli outlier, invece di prendere il centroide del cluster si prende in considerazione l'oggetto più centrale al cluster, chiamato medoid (medoide).
 
@@ -150,7 +150,7 @@ $
   log(p(cal(X) | Theta)) = log product_(j = 1, dots, n) p(x_j | Theta) = sum_(j = 1, dots, n) log(sum_(j = 1, dots, k) alpha_i dot p_i(x_j | theta_i))
 $
 
-=== Expectation-maximization
+=== Expectation-maximization <expect-max>
 
 La sommatoria dentro al logaritmo rende questa massimizzazione molto difficile. Dovremmo sapere per ogni punto $x_j$ del dataset da quale componenete $p_i(dot)$ della mixture è stato generato.
 

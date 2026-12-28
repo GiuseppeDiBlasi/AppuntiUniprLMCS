@@ -14,9 +14,9 @@ L'obiettivo è quello di determinare le superfici decisionali tra le classi (*cl
 
 #figure(image("img/lezione8/svm_margin.svg"), caption: [Esempio Support Vector Machine.])
 
-La tecnica SVM nasce come classificatore binario, estendibile a più cassi:
+La tecnica SVM nasce come classificatore binario, estendibile a più classi:
 - SVM *lineare*: a superficie di separazione è un *iperpiano*, tra i pattern del training set linearmente separabili.
-- SVM *lineare* e patter *non linearmente separabili*: Ci saranno inevitabilmente errori di classificazione nel training set dato che non esiste un iperpiano che separi i pattern.
+- SVM *lineare* e pattern *non linearmente separabili*: Ci saranno inevitabilmente errori di classificazione nel training set dato che non esiste un iperpiano che separi i pattern.
 - SVM *non lineare*:  superficie di separazione complessa senza ipotesi di separabilità dei pattern.
 - Estensione per casi *multiclasse*.
 
@@ -27,7 +27,7 @@ Il margine è la distanza minima dei punti delle due classi ne training set dell
 
 #figure(image("img/lezione8/optimal_hyperplane.svg"), caption: [Margine e iperpiano ottimale.])
 
-Avere un ampio margine permette una miglior generalizzazione del modello. Con un ampio margine di classificazione dei record del training set, ci permette di poter generalizzare meglio il processo di classificazione per eventuali dati che risiedono in prossimità del confine tra le due classi.
+Avere un ampio margine permette una miglior generalizzazione del modello. Un ampio margine di classificazione dei record del training set, ci permette di poter generalizzare meglio il processo di classificazione per eventuali dati che risiedono in prossimità del confine tra le due classi.
 Il problema può essere impostato come un'ottimizzazione convessa (convex optimization), questo ammette un solo minimo gobale.
 
 === SVM Lineari
@@ -132,7 +132,7 @@ La one against all funziona nel seguente modo:
 
 - Date $s$ classi $w_1, w_2, dots, w_s$
 - Per ogni casse $w_k$ si determina con SVM la superficie di separazione tra i dati di $w_k$ (etichetta + 1) da una parte, e i dati di tutte le rimanenti classi con $w_(h!=k)$ (etichettati con -1) dall'altra. Si ottiene la funzione $D_k (x)$ che indica quanto $x$ è distante dalla superficie decisionale in direzione $w_k$. Maggiore è $D_k (x)$ più confidenti siamo dell'appartenenza di x a $w_k$.
-- Al termine del training si assegna il dato $X$ ala classe $k^*$ per cui è massima la distanza dalla superficie decisionale.
+- Al termine del training si assegna il dato $X$ alla classe $k^*$ per cui è massima la distanza dalla superficie decisionale.
 
 Non è necessario eseguire $s$ training SVM diversi.
 

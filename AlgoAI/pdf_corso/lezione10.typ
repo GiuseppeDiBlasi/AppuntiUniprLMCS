@@ -196,7 +196,7 @@ Per problemi di regressione di piccole-medie dimensioni:
 - Modello lineare risolto tramite least square è l'approccio più semplice.
 - Un modello non lineare rispetto alla variabile indipendente può essere un'ottima seconda scelta perché  coniuga semplicità e flessibilità.
 - Quando ci servono modelli più potenti possiamo usare *Random Forest Regressor* come alternativa valida.
-- Se la dipendenza tra variabile dipedente e indipendente è nota, ma non lineare, l'ottimizzazione numerica con *Gauss-Newton* è la scelta migliore.
+- Se la dipendenza tra variabile dipendente e indipendente è nota, ma non lineare, l'ottimizzazione numerica con *Gauss-Newton* è la scelta migliore.
 
 #separator()
 
