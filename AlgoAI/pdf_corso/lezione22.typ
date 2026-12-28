@@ -645,5 +645,5 @@ AlphaGO è un sistema che combina reti neurali e MCTS, che utilizza UCB e memori
 #exam(
   answer: [Perché anche gli esseri umani, a volte, prendono decisioni stocastiche e non deterministiche. Viene utilizzata anche per rendere più 'credibile' una simulazione di un ambiente reale.
     Se creassimo un agente per giocare ad un gioco da tavolo, se facesse sempre le stesse scelte non sarebbe un avversario credibile. Quindi la randomicità ci permette di modellare anche l'imprevedibilità che un giocatore umano manifesta durante una partita.],
-  [Perché si usa la randomicità nel campo dell'intelligenza aritificiale?],
+  [Perché si usa la randomicità nel campo dell'intelligenza artificiale?],
 )
