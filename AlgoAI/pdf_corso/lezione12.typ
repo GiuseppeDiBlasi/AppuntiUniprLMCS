@@ -12,11 +12,11 @@ Non è stabile rispetto agli outlier, dato che k-means lavora sulla media dei cl
 
 K-medoids cerca di risolvere il problema degli outlier, invece di prendere il centroide del cluster si prende in considerazione l'oggetto più centrale al cluster, chiamato medoid (medoide).
 
-Ci sono diverse tecniche per K-medoids, una è *PAM (Partitioning Around Medoids)* parte da un insieme iniziale di medoidi e sostituisce iterativamente uno dei medoidi con uno dei non medoidi se migliora la distanaz totale del clustering risultate.
+Ci sono diverse tecniche per K-medoids, una è *PAM (Partitioning Around Medoids)* parte da un insieme iniziale di medoidi e sostituisce iterativamente uno dei medoidi con uno dei non medoidi se migliora la distanza totale del clustering risultante.
 
 #figure(image("img/lezione12/k_medoids.svg", width: 70%), caption: [K-medoids con tecnica PAM.])
 
-La tecnica PAM funziona in modo efficiente per dataset di piccole dimensioni, dovessi lavorare con dataset di dimensioni elevate diventerebbe del tutto inefficiente. Questo è dovuto alla sua complessità computazionale:
+La tecnica PAM funziona in modo efficiente per dataset di piccole dimensioni, dovessimo lavorare con dataset di dimensioni elevate diventerebbe del tutto inefficiente. Questo è dovuto alla sua complessità computazionale:
 
 $O(k(n - k)^2)$, dove $n$ è il numero di dati, $k$ è il numero di cluster.
 
@@ -95,7 +95,7 @@ Esistono anche algoritmi di clustering *fuzzy*, dove il tipo di clustering è *s
 
 #figure(image("img/lezione12/hard_soft_clustering.svg", width: 70%), caption: [Hard e soft clustering.])
 
-La variante fuzzy di k-means consente a un punto di appartenere con un *cenrto grado di probabilità* a diverse classi.
+La variante fuzzy di k-means consente a un punto di appartenere con un *certo grado di probabilità* a diverse classi.
 Il criterio di ottimizzazione diventa:
 
 #formula(name: "Criterio ottimizzazione fuzzy k-means")[
@@ -104,7 +104,7 @@ Il criterio di ottimizzazione diventa:
 
 $P(C_i | x_j, Theta)$, è la probabilità che il dato punto $x_j$ e l'insieme $Theta = {theta_1, dots, theta_2}$ di centroidi che definiscono la soluzione attuale, il cluster di appartenenza sia $C_i$
 
-In fuzzy k-means, invece di calcolare i centroidi come la semplice media dei punti, si calcolano come *media pesata* riseptto alle probabilità di appartenenza:
+In fuzzy k-means, invece di calcolare i centroidi come la semplice media dei punti, si calcolano come *media pesata* rispetto alle probabilità di appartenenza:
 
 #formula(name: "Centroidi in fuzzy k-means")[
   $ theta_i = frac(sum_(j = 1, dots, n) P(C_i | x_j, Theta) dot x_j, sum_(j = 1, dots, n) P(C_i | x_j, Theta)) $
@@ -147,12 +147,12 @@ Per semplicità, invece di massimizzare la likelihood  si massimizza il suo loga
 Considerando i punti indipendenti, la probabilità di aver ottenuto i punti del dataset è il prodotto delle probabilità delle singole generazioni:
 
 $
-  log(p(cal(X) | Theta)) = log product_(j = 1, dots, n) p(x_j | Theta) = sum_(j = 1, dots, n) log(sum_(j = 1, dots, k) alpha_i dot p_i(x_j | theta_i))
+  log(p(cal(X) | Theta)) = log product_(j = 1, dots, n) p(x_j | Theta) = sum_(j = 1, dots, n) log(sum_(j = 1, dots, k) alpha_i dot p_i (x_j | theta_i))
 $
 
 === Expectation-maximization <expect-max>
 
-La sommatoria dentro al logaritmo rende questa massimizzazione molto difficile. Dovremmo sapere per ogni punto $x_j$ del dataset da quale componenete $p_i(dot)$ della mixture è stato generato.
+La sommatoria dentro al logaritmo rende questa massimizzazione molto difficile. Dovremmo sapere per ogni punto $x_j$ del dataset da quale componenete $p_i (dot)$ della mixture è stato generato.
 
 Per questo motivo si utilizza *expectation-maximization (EM)*, un approccio iterativo per il calcolo della maximum likelihood nel caso in cui i dati a disposizione $cal(X) = {x_1, x_2, dots, x_n}$ siano incompleti per la mancanza di alcuni valori $cal(Y) = {y_1, y_2, dots, y_n}$.
 Ogni punto $z_j = [x_j, y_j], j = 1, dots, n$ è costruito da due parti di cui solo la prima è nota.

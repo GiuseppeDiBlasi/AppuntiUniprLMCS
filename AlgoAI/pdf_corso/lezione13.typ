@@ -9,9 +9,9 @@ La scorsa lezione abbiamo visto il clustering e un'introduzione al clustering ge
 
 == Metodologie di clustering gerarchico
 
-Un problema del clustering gerarchico è la complessità computazionale, che è $O(n^2)$, dove $n$ è il numero di oggetti da clusterizzare, dove ogni decisione sul merge o sullo split richeidere di conoscere un numero elevato di dati.
+Un problema del clustering gerarchico è la complessità computazionale, che è $O(n^2)$, dove $n$ è il numero di oggetti da clusterizzare, dove ogni decisione sul merge o sullo split richiede di conoscere un numero elevato di dati.
 
-Esistono diverse metodologie che ci permettono di fare clsuterign gerarchico su dataset anche con un elevato numero di punti.
+Esistono diverse metodologie che ci permettono di fare clustering gerarchico su dataset anche con un elevato numero di punti.
 
 - *BIRCH*: aggiusta in modo incrementale la qualità dei sottocluster, esiste una variante che funziona su dataset con un elevato numero di campioni.
 - *ROCK*: clustering di dati categoriali utilizzando la distanza minima tra cluster.
@@ -25,8 +25,11 @@ La metodologia BIRCH: Balanced Iterative Reducing and Clustering using Hierarchi
 #figure(image("img/lezione13/bplus_tree.svg", width: 65%), caption: [Esempio di metodologia BIRCH.])
 
 Una *cluster feature* è una tupla $"CF" = (N, arrow("LS"), arrow("SS"))$ dove:
+
 - $N$, è il numero di punti del cluster.
+
 - $"LS" = sum_(i=1)^N arrow(X)_i$
+
 - $"SS" = sum_(i=1)^N arrow(X)^2_i$
 
 #figure(image("img/lezione13/cf_clusters.svg", width: 65%), caption: [Esempio di cluster feature.])
@@ -43,7 +46,7 @@ Possiamo calcolarne anche il raggio: $R = sqrt(frac(sum_(i = 1)^N (arrow(X)_i - 
 #theorem(name: "Teorema di additività")[
   Prendendo in considerazione due cluster $C_1$ e $C_2$ e le loro clustering feature, $"CF"_C_1$ e $"CF"_C_2$ è possibile rappresentare la clustering feature del cluster $C_3$ nato dalla fusione di $C_1$ e $C_2$ come:
 
-  $ "CF"_C_3 = quad <n C_1 + n C_2, "LS"_C_1 + "LS"_C_2, "SS"_C_1 + "SS"_C_2> $
+  $ "CF"_C_3 = quad  chevron.l  C_1 + n C_2, "LS"_C_1 + "LS"_C_2, "SS"_C_1 + "SS"_C_2 chevron.r$
 ]
 
 ==== BIRCH: CF-tree

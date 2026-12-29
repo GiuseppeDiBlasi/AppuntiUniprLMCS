@@ -236,7 +236,7 @@ Si crea una catena di core points.
 La metodologia *DBSCAN, Density Based Spatial Clustering* è una tecnica di clustering basato su *densità*.
 Riesce a lavorare anche in presenza di rumore all'interno del dataset.
 
-Un cluster in DBSCA viene definito come un insieme massimale di punti connessi per densità:
+Un cluster in DBSCAN viene definito come un insieme massimale di punti connessi per densità:
 
 
 Un cluster $C$ in $D$ rispetto a $epsilon$ (_Eps_) e _MinPts_ è un insieme non vuoto di punti $D$ tale che:
