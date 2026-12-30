@@ -90,7 +90,7 @@ Chameleon quindi determina la somiglianza tra ciascuna coppia di cluster $C_i$ e
 
 === Vantaggio di Chameleon
 
-La metodologia Chameleon ha dimostrato di avere un potere maggiore nello scoprire *cluster di forma arbitraria di alta qualità* rispetto a diversi algoritmi come BIRCH e DBSCAN che si basano su densità. Nel caso peggiore, con Chameleon, l'elaborazione dei dati ad alta dimensionalità può richiedere un tempo $O(n^2)$ nel caso peggiore.
+La metodologia Chameleon ha dimostrato di avere un potere maggiore nello scoprire *cluster di forma arbitraria di alta qualità* rispetto a diversi algoritmi come BIRCH e DBSCAN che si basano su densità. Nel caso peggiore, con Chameleon, l'elaborazione dei dati ad alta dimensionalità può richiedere un tempo $O(n^2)$.
 
 #figure(image("img/lezione14/datasets_ds1_ds5.svg"), caption: [Esempio utilizzo Chamaleon su dataset.])
 
@@ -207,7 +207,7 @@ Le caratteristiche principali sono:
 Il clustering basato su densità ha come parametri:
 
 - _*Eps*_: Raggio massimo del vicinato, intorno.
-- _*MinPts*_: Minimo numero di punit nel Eps-intorno $N_"Eps" (q)$ di quel punto, con $N_"Eps" (q) = {p in D : "dist"(p, q) <= italic("Eps")}$
+- _*MinPts*_: Minimo numero di punti nel Eps-intorno $N_"Eps" (q)$ di quel punto, con $N_"Eps" (q) = {p in D : "dist"(p, q) <= italic("Eps")}$
 
 Un punto $p$ è *direttamente raggiungibile per densità* da un punto $q$ rispetto a _Eps_, _MinPts_ se:
 - $p$ appartiene a $N_"Eps" (q)$
