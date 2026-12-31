@@ -224,7 +224,7 @@ catena di punti $p_1, dots, p_n, quad p_1 = q$, $p_n = p$ tali che $p_i + 1$ è 
 #figure(image("img/lezione14/raggiungibilità_per_densità.svg", width: 40%), caption: [Raggiungibilità per densità.])
 
 
-Un punto $p$ è *connesso per densità* a un punto $q$ rispetto a _Eps_, _MinPts_ se vi è un punto o tale che sia $p$ che $q$ sono
+Un punto $p$ è *connesso per densità* a un punto $q$ rispetto a _Eps_, _MinPts_ se vi è un punto $o$ tale che sia $p$ che $q$ sono
 raggiungibili per densità da o rispetto a _Eps_ e _MinPts_
 
 Si crea una catena di core points.
@@ -491,7 +491,7 @@ La cophenetic distance indica il livello di un dendrogramma dove due oggetti son
 #figure(image("img/lezione14/dendrogram.svg", width: 60%), caption: [Esempio di cophenetic distance.])
 
 
-#definition(name: "Cophenetic distnace")[
+#definition(name: "Cophenetic distance")[
 
   La cophenetic distance misura quanto sono simili due oggetti 'dato l'albero', cioè la misura di distanza espressa dall'albero.
   $
